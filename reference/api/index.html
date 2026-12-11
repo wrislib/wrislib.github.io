@@ -1,0 +1,3660 @@
+
+
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Programmatic access to Indian hydrological and water-resources data.">
+      
+      
+      
+        <link rel="canonical" href="https://wrislib.github.io/reference/api/">
+      
+      
+      
+      
+        <link rel="prev" href="../">
+      
+      
+        <link rel="next" href="../data-sources/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/logo.svg">
+      <meta name="generator" content="zensical-0.1.6">
+    
+    
+      
+        <title>API Reference - wrislib</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.66234c7e.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/editorial.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce((e,t)=>(e<<5)-e+t.charCodeAt(0),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="wrislib" class="md-header__button md-logo" aria-label="wrislib" data-md-component="logo">
+      
+  <img src="../../assets/logo.svg" alt="wrislib">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            wrislib
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              API Reference
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-sun-moon" viewBox="0 0 24 24"><path d="M12 2v2M14.837 16.385a6 6 0 1 1-7.223-7.222c.624-.147.97.66.715 1.248a4 4 0 0 0 5.26 5.259c.589-.255 1.396.09 1.248.715M16 12a4 4 0 0 0-4-4M19 5l-1.256 1.256M20 12h2"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to system preference"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Switch to system preference" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Search</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+        <a href="https://github.com/iamsaswata/wrislib" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    iamsaswata/wrislib
+  </div>
+</a>
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../getting-started/" class="md-tabs__link">
+        
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../user-guide/" class="md-tabs__link">
+          
+  
+  User Guide
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../datasets/" class="md-tabs__link">
+          
+  
+  Datasets
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../explorer/" class="md-tabs__link">
+        
+  
+  Explorer
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+      
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  Reference
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="wrislib" class="md-nav__button md-logo" aria-label="wrislib" data-md-component="logo">
+      
+  <img src="../../assets/logo.svg" alt="wrislib">
+
+    </a>
+    wrislib
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/iamsaswata/wrislib" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    iamsaswata/wrislib
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Home
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Getting Started
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../user-guide/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  User Guide
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  User Guide
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-guide/discovery/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Discovery
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-guide/transforms-export/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Transforms
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-guide/caching-config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Configuration
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../datasets/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Datasets
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Datasets
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../datasets/groundwater/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Groundwater
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../datasets/reservoir-storage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Reservoir Storage
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../datasets/reservoir-operations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Reservoir Operations
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explorer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Explorer
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Reference
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_6">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Reference
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  API Reference
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  API Reference
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Summary
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#data-retrieval" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Data Retrieval
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Data Retrieval">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#wrisgroundwater" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>wris.groundwater</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#wrisreservoir" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>wris.reservoir</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#wrisreservoir_operations" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>wris.reservoir_operations</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#wrisfetch" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>wris.fetch</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#discovery-and-spatial-filtering" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Discovery and Spatial Filtering
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Discovery and Spatial Filtering">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#wrislocations" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>wris.locations</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#wrisagencies" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>wris.agencies</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#wrisreservoirs" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>wris.reservoirs</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#wrisstations" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>wris.stations</code>
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="wris.stations">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#wrisstationsfrom_dataframe" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>wris.stations.from_dataframe</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#wrisfilter_spatial" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>wris.filter_spatial</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#wrislist_datasets" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>wris.list_datasets</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#transforms-and-export" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Transforms and Export
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Transforms and Export">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#wristo_wide" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>wris.to_wide</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#wrisseasonal_summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>wris.seasonal_summary</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#wristo_geodataframe" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>wris.to_geodataframe</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#wrisexport" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>wris.export</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#configuration-and-cache" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Configuration and Cache
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Configuration and Cache">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#wrisconfigure" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>wris.configure</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#wrisget_config-and-wrisreset_config" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>wris.get_config</code> and <code>wris.reset_config</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#wriscache" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>wris.cache</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#clients-and-exceptions" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Clients and Exceptions
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Clients and Exceptions">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#wrisclient" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>WrisClient</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ffsclient" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>FfsClient</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#exceptions" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Exceptions
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data-sources/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Data Sources
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../changelog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Changelog
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Summary
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#data-retrieval" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Data Retrieval
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Data Retrieval">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#wrisgroundwater" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>wris.groundwater</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#wrisreservoir" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>wris.reservoir</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#wrisreservoir_operations" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>wris.reservoir_operations</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#wrisfetch" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>wris.fetch</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#discovery-and-spatial-filtering" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Discovery and Spatial Filtering
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Discovery and Spatial Filtering">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#wrislocations" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>wris.locations</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#wrisagencies" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>wris.agencies</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#wrisreservoirs" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>wris.reservoirs</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#wrisstations" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>wris.stations</code>
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="wris.stations">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#wrisstationsfrom_dataframe" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>wris.stations.from_dataframe</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#wrisfilter_spatial" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>wris.filter_spatial</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#wrislist_datasets" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>wris.list_datasets</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#transforms-and-export" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Transforms and Export
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Transforms and Export">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#wristo_wide" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>wris.to_wide</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#wrisseasonal_summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>wris.seasonal_summary</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#wristo_geodataframe" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>wris.to_geodataframe</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#wrisexport" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>wris.export</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#configuration-and-cache" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Configuration and Cache
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Configuration and Cache">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#wrisconfigure" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>wris.configure</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#wrisget_config-and-wrisreset_config" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>wris.get_config</code> and <code>wris.reset_config</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#wriscache" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>wris.cache</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#clients-and-exceptions" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Clients and Exceptions
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Clients and Exceptions">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#wrisclient" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>WrisClient</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ffsclient" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>FfsClient</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#exceptions" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Exceptions
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigation" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../.." class="md-path__link">
+        
+  
+  <span class="md-ellipsis">
+    Home
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-path__item">
+        <a href="../" class="md-path__link">
+          
+  
+  <span class="md-ellipsis">
+    Reference
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+  
+  
+
+
+<h1 id="api-reference">API Reference<a class="headerlink" href="#api-reference" title="Permanent link">&para;</a></h1>
+<p class="page-lead">
+Complete reference for all top-level functions, configuration helpers, low-level HTTP clients, and exceptions exported by <code>wrislib</code>.
+</p>
+
+<p>All public symbols are exported directly from the top-level package (<code>import wrislib as wris</code>), and the installed version is exposed via <code>wris.__version__</code>.</p>
+<p>For dataset guides and applied workflows, see <a href="../../datasets/groundwater/">Groundwater</a>, <a href="../../datasets/reservoir-storage/">Reservoir Storage</a>, <a href="../../datasets/reservoir-operations/">Reservoir Operations</a>, <a href="../../user-guide/discovery/">Discovery</a>, <a href="../../user-guide/transforms-export/">Transforms</a>, and <a href="../../user-guide/caching-config/">Configuration</a>.</p>
+<h2 id="summary">Summary<a class="headerlink" href="#summary" title="Permanent link">&para;</a></h2>
+<p class="schema-group-title">Data Retrieval</p>
+
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Summary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#wrisgroundwater"><code>wris.groundwater()</code></a></td>
+<td>Standardized groundwater depth below ground from India-WRIS</td>
+</tr>
+<tr>
+<td><a href="#wrisreservoir"><code>wris.reservoir()</code></a></td>
+<td>Multi-decade weekly and historical daily reservoir live storage</td>
+</tr>
+<tr>
+<td><a href="#wrisreservoir_operations"><code>wris.reservoir_operations()</code></a></td>
+<td>Hourly and sub-daily level, inflows, outflows, rainfall, and operational storage</td>
+</tr>
+<tr>
+<td><a href="#wrisfetch"><code>wris.fetch()</code></a></td>
+<td>Generic entry point for adapter-driven India-WRIS datasets</td>
+</tr>
+</tbody>
+</table>
+<p class="schema-group-title">Discovery and Spatial Filtering</p>
+
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Summary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#wrislocations"><code>wris.locations()</code></a></td>
+<td>Offline lookup of states, districts, basins, sub-basins, and rivers</td>
+</tr>
+<tr>
+<td><a href="#wrisagencies"><code>wris.agencies()</code></a></td>
+<td>Offline lookup of reporting agencies by dataset and state</td>
+</tr>
+<tr>
+<td><a href="#wrisreservoirs"><code>wris.reservoirs()</code></a></td>
+<td>Offline search across the 178 CWC storage and 145 FFS operational catalogs</td>
+</tr>
+<tr>
+<td><a href="#wrisstations"><code>wris.stations()</code></a></td>
+<td>Discover monitoring stations for groundwater or reservoirs</td>
+</tr>
+<tr>
+<td><a href="#wrisstationsfrom_dataframe"><code>wris.stations.from_dataframe()</code></a></td>
+<td>Extract unique stations or reservoirs from a fetched DataFrame</td>
+</tr>
+<tr>
+<td><a href="#wrisfilter_spatial"><code>wris.filter_spatial()</code></a></td>
+<td>Filter any table with coordinates by radius (<code>near=</code>) or bounding box (<code>bbox=</code>)</td>
+</tr>
+<tr>
+<td><a href="#wrislist_datasets"><code>wris.list_datasets()</code></a></td>
+<td>List all registered dataset names</td>
+</tr>
+</tbody>
+</table>
+<p class="schema-group-title">Transforms and Export</p>
+
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Summary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#wristo_wide"><code>wris.to_wide()</code></a></td>
+<td>Pivot observations into a date-by-station wide matrix</td>
+</tr>
+<tr>
+<td><a href="#wrisseasonal_summary"><code>wris.seasonal_summary()</code></a></td>
+<td>Aggregate observations across the four IMD hydrological seasons</td>
+</tr>
+<tr>
+<td><a href="#wristo_geodataframe"><code>wris.to_geodataframe()</code></a></td>
+<td>Convert tables with coordinates to a GeoPandas GeoDataFrame</td>
+</tr>
+<tr>
+<td><a href="#wrisexport"><code>wris.export()</code></a></td>
+<td>Export tables to CSV, Parquet, JSON, or GeoJSON</td>
+</tr>
+</tbody>
+</table>
+<p class="schema-group-title">Configuration and Cache</p>
+
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Summary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#wrisconfigure"><code>wris.configure()</code></a></td>
+<td>Update global session settings (<code>proxy</code>, <code>cache_dir</code>, <code>timeout</code>, etc.)</td>
+</tr>
+<tr>
+<td><a href="#wrisget_config-and-wrisreset_config"><code>wris.get_config()</code></a> / <a href="#wrisget_config-and-wrisreset_config"><code>wris.reset_config()</code></a></td>
+<td>Inspect or reset active session configuration</td>
+</tr>
+<tr>
+<td><a href="#wriscache"><code>wris.cache</code></a></td>
+<td>Inspect (<code>info</code>, <code>get_dir</code>) or clear (<code>clear</code>) local cached files</td>
+</tr>
+</tbody>
+</table>
+<p class="schema-group-title">Clients and Exceptions</p>
+
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Summary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#wrisclient"><code>WrisClient</code></a> / <a href="#ffsclient"><code>FfsClient</code></a></td>
+<td>Reusable rate-limited HTTP clients for batch queries</td>
+</tr>
+<tr>
+<td><a href="#exceptions"><code>Exceptions</code></a></td>
+<td><code>WrisError</code> hierarchy (<code>LocationNotFoundError</code>, <code>DataNotAvailableError</code>, <code>GeoBlockError</code>, etc.)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="data-retrieval">Data Retrieval<a class="headerlink" href="#data-retrieval" title="Permanent link">&para;</a></h2>
+<h3 id="wrisgroundwater"><code>wris.groundwater</code><a class="headerlink" href="#wrisgroundwater" title="Permanent link">&para;</a></h3>
+<p>Fetch standardized groundwater depth-below-ground observations from India-WRIS (CGWB and State Ground Water Boards). Iterable filter parameters (<code>state</code>, <code>district</code>, <code>basin</code>, <code>sub_basin</code>, <code>station</code>, <code>agency</code>) accept a single string, list, tuple, set, pandas <code>Series</code> or <code>Index</code>, or NumPy array.</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">wris</span><span class="o">.</span><span class="n">groundwater</span><span class="p">(</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="o">*</span><span class="p">,</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>    <span class="n">state</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Iterable</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="n">district</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Iterable</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="n">basin</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Iterable</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="n">sub_basin</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Iterable</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    <span class="n">station</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Iterable</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    <span class="n">near</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>    <span class="n">bbox</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>    <span class="n">start</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="nb">int</span> <span class="o">|</span> <span class="n">date</span> <span class="o">|</span> <span class="n">datetime</span> <span class="o">|</span> <span class="n">pd</span><span class="o">.</span><span class="n">Timestamp</span><span class="p">,</span>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>    <span class="n">end</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="nb">int</span> <span class="o">|</span> <span class="n">date</span> <span class="o">|</span> <span class="n">datetime</span> <span class="o">|</span> <span class="n">pd</span><span class="o">.</span><span class="n">Timestamp</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>    <span class="n">agency</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Iterable</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="s2">"CGWB"</span><span class="p">,</span>
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>    <span class="n">mode</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"all"</span><span class="p">,</span>
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>    <span class="n">normalize_sign</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>    <span class="n">include_elevation</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>    <span class="n">cache</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>    <span class="n">cache_dir</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>    <span class="n">catalog_url</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-0-19"><a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>    <span class="n">offline</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+</span><span id="__span-0-20"><a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>    <span class="n">proxy</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-0-21"><a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>    <span class="n">progress</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-0-22"><a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a>    <span class="n">out</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-0-23"><a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a>    <span class="n">client</span><span class="p">:</span> <span class="n">WrisClient</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-0-24"><a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span>
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>state</code></td>
+<td><code>str &#124; Iterable[str] &#124; None</code></td>
+<td><code>None</code></td>
+<td>State or UT name(s) (supports aliases like <code>"Orissa"</code>, <code>"NCT of Delhi"</code>). Mutually exclusive with <code>station</code>. If given without <code>district</code>, <code>basin</code>, <code>sub_basin</code>, <code>near</code>, or <code>bbox</code>, fetches all districts in the selected state(s); may also narrow catalog-backed queries.</td>
+</tr>
+<tr>
+<td><code>district</code></td>
+<td><code>str &#124; Iterable[str] &#124; None</code></td>
+<td><code>None</code></td>
+<td>District name(s) (resolves aliases and spelling variants automatically). Mutually exclusive with <code>station</code>; may also narrow catalog-backed queries.</td>
+</tr>
+<tr>
+<td><code>basin</code></td>
+<td><code>str &#124; Iterable[str] &#124; None</code></td>
+<td><code>None</code></td>
+<td>River basin name(s), code(s), or alias(es) (25 WRIS basins). Routes through the unified station catalog, fetches only required districts, and clips strictly to matching wells. Mutually exclusive with <code>station</code>.</td>
+</tr>
+<tr>
+<td><code>sub_basin</code></td>
+<td><code>str &#124; Iterable[str] &#124; None</code></td>
+<td><code>None</code></td>
+<td>River sub-basin name(s) (99 WRIS sub-basins). Routes through the unified station catalog and clips strictly to matching wells. Mutually exclusive with <code>station</code>.</td>
+</tr>
+<tr>
+<td><code>station</code></td>
+<td><code>str &#124; Iterable[str] &#124; None</code></td>
+<td><code>None</code></td>
+<td>One or more WRIS station codes (e.g. <code>"CGW0001"</code>). Fills in location, agency, and well details from <code>StationCatalog</code> when available and runs coordinate repair and quality checks on the filled metadata. Mutually exclusive with <code>state</code>, <code>district</code>, <code>basin</code>, <code>sub_basin</code>, <code>near</code>, and <code>bbox</code>.</td>
+</tr>
+<tr>
+<td><code>near</code></td>
+<td><code>tuple[float, float, float] &#124; None</code></td>
+<td><code>None</code></td>
+<td>Radius filter <code>(latitude, longitude, radius_km)</code> routed through the unified station catalog. Appends <code>distance_km</code>. Mutually exclusive with <code>station</code>.</td>
+</tr>
+<tr>
+<td><code>bbox</code></td>
+<td><code>tuple[float, float, float, float] &#124; None</code></td>
+<td><code>None</code></td>
+<td>Inclusive bounding box <code>(min_lon, min_lat, max_lon, max_lat)</code> routed through the unified station catalog. Mutually exclusive with <code>station</code>.</td>
+</tr>
+<tr>
+<td><code>start</code></td>
+<td><code>str &#124; int &#124; date &#124; datetime &#124; pd.Timestamp</code></td>
+<td><em>(required)</em></td>
+<td>Start date (<code>"2023-01-01"</code>, <code>"2023-06"</code>, <code>"2023"</code>, <code>2023</code>, or date/timestamp). Required; passing <code>end</code> without <code>start</code> is not permitted, and <code>start</code> after <code>end</code> raises <code>ValueError</code>.</td>
+</tr>
+<tr>
+<td><code>end</code></td>
+<td><code>str &#124; int &#124; date &#124; datetime &#124; pd.Timestamp &#124; None</code></td>
+<td><code>None</code></td>
+<td>End date (inclusive). If <code>None</code>, resolves to today's date (pass an explicit <code>end</code> such as <code>end=2023</code> or <code>end="2023-06"</code> to bound a single year or month).</td>
+</tr>
+<tr>
+<td><code>agency</code></td>
+<td><code>str &#124; Iterable[str] &#124; None</code></td>
+<td><code>"CGWB"</code></td>
+<td>Reporting agency name, iterable of agencies, or <code>"all"</code> to discover all agencies active in each district.</td>
+</tr>
+<tr>
+<td><code>mode</code></td>
+<td><code>str</code></td>
+<td><code>"all"</code></td>
+<td>Observation mode filter: <code>"all"</code>, <code>"manual"</code> (<code>HG*</code>/<code>MSL</code>, falling back to the <code>mode</code> column), or <code>"telemetric"</code> (<code>GG*</code>/<code>MS4</code>, including West Bengal <code>GGD</code> and <code>GGS</code>, falling back to the <code>mode</code> column). When <code>mode="all"</code> returns both Manual and Telemetric rows, emits <code>UserWarning</code>.</td>
+</tr>
+<tr>
+<td><code>normalize_sign</code></td>
+<td><code>bool</code></td>
+<td><code>True</code></td>
+<td>Apply <code>abs()</code> to telemetric depth rows (<code>GG*</code>) to produce positive depths below ground level (m bgl) in <code>depth_m</code>, preserving negative manual artesian readings (<code>HG*</code>) and keeping untouched server values in <code>raw_value</code>.</td>
+</tr>
+<tr>
+<td><code>include_elevation</code></td>
+<td><code>bool</code></td>
+<td><code>False</code></td>
+<td>Include Mean Sea Level elevation rows (<code>MSL</code>, <code>MS4</code>, <code>AMSL</code>). When <code>True</code>, they appear with <code>depth_m=NaN</code> and <code>qc_flag="NON_DEPTH_DATATYPE"</code>.</td>
+</tr>
+<tr>
+<td><code>cache</code></td>
+<td><code>bool</code></td>
+<td><code>True</code></td>
+<td>Read/write local Parquet chunks (monthly for spans <code>&lt;= 62</code> days, yearly otherwise). Setting <code>cache=False</code> also bypasses and refreshes the cached station catalog on catalog-backed queries.</td>
+</tr>
+<tr>
+<td><code>cache_dir</code></td>
+<td><code>str &#124; Path &#124; None</code></td>
+<td><code>None</code></td>
+<td>Override the local cache directory for this call.</td>
+</tr>
+<tr>
+<td><code>catalog_url</code></td>
+<td><code>str &#124; Path &#124; None</code></td>
+<td><code>None</code></td>
+<td>Override the unified station catalog Parquet URL or local file path used for <code>basin</code>/<code>sub_basin</code>/<code>near</code>/<code>bbox</code> queries (overrides <code>wris.configure(catalog_url=...)</code> and <code>WRIS_CATALOG_URL</code>).</td>
+</tr>
+<tr>
+<td><code>offline</code></td>
+<td><code>bool</code></td>
+<td><code>False</code></td>
+<td>Serve strictly from local cache (and cached or local station catalog) without network calls.</td>
+</tr>
+<tr>
+<td><code>proxy</code></td>
+<td><code>str &#124; None</code></td>
+<td><code>None</code></td>
+<td>Per-call proxy URL (e.g. <code>"socks5h://host:port"</code>), applied to both India-WRIS API calls and station catalog downloads.</td>
+</tr>
+<tr>
+<td><code>progress</code></td>
+<td><code>bool &#124; None</code></td>
+<td><code>None</code></td>
+<td>Show/hide progress bar (<code>None</code> uses <code>wris.get_config().progress</code>).</td>
+</tr>
+<tr>
+<td><code>out</code></td>
+<td><code>str &#124; Path &#124; None</code></td>
+<td><code>None</code></td>
+<td>Export output path (<code>.parquet</code>, <code>.csv</code>, <code>.json</code>, <code>.geojson</code>). Streams chunk-by-chunk for <code>.parquet</code>.</td>
+</tr>
+<tr>
+<td><code>client</code></td>
+<td><code>WrisClient &#124; None</code></td>
+<td><code>None</code></td>
+<td>Optional reusable <a href="#wrisclient"><code>WrisClient</code></a> instance.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Returns:</strong> <code>pd.DataFrame</code> sorted by <code>["station_code", "datetime"]</code> with 22 columns:</p>
+<p><code>station_code</code>, <code>station_name</code>, <code>datetime</code>, <code>depth_m</code>, <code>raw_value</code>, <code>unit</code>, <code>mode</code>, <code>datatype_code</code>, <code>description</code>, <code>agency</code>, <code>state</code>, <code>district</code>, <code>tehsil</code>, <code>block</code>, <code>village</code>, <code>latitude</code>, <code>longitude</code>, <code>well_type</code>, <code>well_depth_m</code>, <code>aquifer_type</code>, <code>station_status</code>, <code>qc_flag</code>.</p>
+<p>Catalog-backed queries (<code>basin</code>, <code>sub_basin</code>, <code>near</code>, or <code>bbox</code>) additionally attach <code>basin</code> and <code>sub_basin</code> columns, plus <code>distance_km</code> when <code>near</code> is specified.</p>
+<p>See <a href="../../datasets/groundwater/#quality-flags">Groundwater — Quality Flags</a> for standardization and <code>qc_flag</code> definitions.</p>
+<p><strong><code>df.attrs</code>:</strong> <code>dataset</code> (<code>"groundwater"</code>), <code>source</code> (<code>"indiawris.gov.in"</code>), <code>start</code>, <code>end</code>, <code>chunks_total</code>, <code>chunks_cached</code>, <code>chunks_fetched</code> (plus <code>catalog_stations_matched</code> on catalog-backed queries).</p>
+<p><strong>Warnings and Raises:</strong> Emits <code>UserWarning</code> when <code>mode="all"</code> returns a mix of Manual and Telemetric observations. Raises <code>ValueError</code>, <code>TypeError</code>, <a href="#exceptions"><code>LocationNotFoundError</code></a>, <a href="#exceptions"><code>AmbiguousLocationError</code></a>, <a href="#exceptions"><code>DataNotAvailableError</code></a>, <a href="#exceptions"><code>GeoBlockError</code></a>, <a href="#exceptions"><code>ApiError</code></a>.</p>
+<h3 id="wrisreservoir"><code>wris.reservoir</code><a class="headerlink" href="#wrisreservoir" title="Permanent link">&para;</a></h3>
+<p>Fetch unified reservoir level and live storage time series. For <code>agency="CWC"</code> (default), automatically stitches historical India-WRIS <code>/resdnlddata</code> (<code>1991–2025-07-11</code>) with CWC weekly bulletins (<code>2024–present</code>, 178 NRLD-keyed reservoirs). Iterable filter parameters (<code>name</code>, <code>state</code>, <code>district</code>, <code>basin</code>, <code>sub_basin</code>) accept a single string, list, tuple, set, pandas <code>Series</code> or <code>Index</code>, or NumPy array.</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">wris</span><span class="o">.</span><span class="n">reservoir</span><span class="p">(</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>    <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Iterable</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>    <span class="o">*</span><span class="p">,</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>    <span class="n">state</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Iterable</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>    <span class="n">district</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Iterable</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>    <span class="n">basin</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Iterable</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>    <span class="n">sub_basin</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Iterable</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>    <span class="n">near</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>    <span class="n">bbox</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>    <span class="n">start</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="nb">int</span> <span class="o">|</span> <span class="n">date</span> <span class="o">|</span> <span class="n">datetime</span> <span class="o">|</span> <span class="n">pd</span><span class="o">.</span><span class="n">Timestamp</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>    <span class="n">end</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="nb">int</span> <span class="o">|</span> <span class="n">date</span> <span class="o">|</span> <span class="n">datetime</span> <span class="o">|</span> <span class="n">pd</span><span class="o">.</span><span class="n">Timestamp</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>    <span class="n">freq</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"weekly"</span><span class="p">,</span>
+</span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a>    <span class="n">source</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"auto"</span><span class="p">,</span>
+</span><span id="__span-1-14"><a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a>    <span class="n">agency</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"CWC"</span><span class="p">,</span>
+</span><span id="__span-1-15"><a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a>    <span class="n">cache</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+</span><span id="__span-1-16"><a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a>    <span class="n">cache_dir</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-1-17"><a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a>    <span class="n">offline</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+</span><span id="__span-1-18"><a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a>    <span class="n">proxy</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-1-19"><a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a>    <span class="n">bulletin_url</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-1-20"><a id="__codelineno-1-20" name="__codelineno-1-20" href="#__codelineno-1-20"></a>    <span class="n">progress</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-1-21"><a id="__codelineno-1-21" name="__codelineno-1-21" href="#__codelineno-1-21"></a>    <span class="n">out</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-1-22"><a id="__codelineno-1-22" name="__codelineno-1-22" href="#__codelineno-1-22"></a>    <span class="n">client</span><span class="p">:</span> <span class="n">WrisClient</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-1-23"><a id="__codelineno-1-23" name="__codelineno-1-23" href="#__codelineno-1-23"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span>
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td><code>str &#124; Iterable[str] &#124; None</code></td>
+<td><code>None</code></td>
+<td>Reservoir name(s), aliases, or NRLD <code>reservoir_id</code>(s) (e.g. <code>"Tehri"</code>, <code>"D00742"</code>). If all location and spatial filters are <code>None</code>, fetches pan-India CWC reservoirs.</td>
+</tr>
+<tr>
+<td><code>state</code></td>
+<td><code>str &#124; Iterable[str] &#124; None</code></td>
+<td><code>None</code></td>
+<td>Filter by state name(s).</td>
+</tr>
+<tr>
+<td><code>district</code></td>
+<td><code>str &#124; Iterable[str] &#124; None</code></td>
+<td><code>None</code></td>
+<td>Filter by district name(s).</td>
+</tr>
+<tr>
+<td><code>basin</code></td>
+<td><code>str &#124; Iterable[str] &#124; None</code></td>
+<td><code>None</code></td>
+<td>Filter by river basin name(s) (aliases like <code>"Kaveri"</code>, <code>"Tapti"</code> supported).</td>
+</tr>
+<tr>
+<td><code>sub_basin</code></td>
+<td><code>str &#124; Iterable[str] &#124; None</code></td>
+<td><code>None</code></td>
+<td>Filter by sub-basin name(s).</td>
+</tr>
+<tr>
+<td><code>near</code></td>
+<td><code>tuple[float, float, float] &#124; None</code></td>
+<td><code>None</code></td>
+<td>Radius filter <code>(latitude, longitude, radius_km)</code>. Filters reservoirs within the radius and attaches a <code>distance_km</code> column.</td>
+</tr>
+<tr>
+<td><code>bbox</code></td>
+<td><code>tuple[float, float, float, float] &#124; None</code></td>
+<td><code>None</code></td>
+<td>Inclusive bounding box <code>(min_lon, min_lat, max_lon, max_lat)</code>. Can be combined with <code>near</code> and location filters.</td>
+</tr>
+<tr>
+<td><code>start</code></td>
+<td><code>str &#124; int &#124; date &#124; datetime &#124; pd.Timestamp &#124; None</code></td>
+<td><code>None</code></td>
+<td>Start date. Omitting both <code>start</code> and <code>end</code> returns the latest CWC weekly bulletin snapshot (<code>agency="CWC"</code>, <code>freq="weekly"</code>, <code>source != "wris"</code>). Omitting <code>start</code> when <code>end</code> is supplied, or with <code>freq="daily"</code>, <code>source="wris"</code>, or a non-CWC <code>agency</code>, raises <code>ValueError</code>.</td>
+</tr>
+<tr>
+<td><code>end</code></td>
+<td><code>str &#124; int &#124; date &#124; datetime &#124; pd.Timestamp &#124; None</code></td>
+<td><code>None</code></td>
+<td>End date (inclusive). If <code>start</code> is given and <code>end</code> is <code>None</code>, resolves to today's date (pass an explicit <code>end</code> to bound a single year or month). Passing <code>end</code> without <code>start</code> raises <code>ValueError</code>.</td>
+</tr>
+<tr>
+<td><code>freq</code></td>
+<td><code>str</code></td>
+<td><code>"weekly"</code></td>
+<td><code>"weekly"</code> (uniform weekly Thursday series combining India-WRIS daily observations and CWC bulletins) or <code>"daily"</code> (strictly India-WRIS daily rows only).</td>
+</tr>
+<tr>
+<td><code>source</code></td>
+<td><code>str</code></td>
+<td><code>"auto"</code></td>
+<td><code>"auto"</code> (stitches WRIS and bulletins with priority <code>rsms_bulletin &gt; cwc_bulletin &gt; wris</code>), <code>"wris"</code>, or <code>"bulletin"</code>.</td>
+</tr>
+<tr>
+<td><code>agency</code></td>
+<td><code>str</code></td>
+<td><code>"CWC"</code></td>
+<td>Reservoir reporting agency (<code>"CWC"</code>, <code>"APWRIMS"</code>, <code>"Gujarat"</code>, etc.). Non-CWC agencies query India-WRIS directly.</td>
+</tr>
+<tr>
+<td><code>cache</code></td>
+<td><code>bool</code></td>
+<td><code>True</code></td>
+<td>Enable local Parquet chunk caching for WRIS queries and local caching for the weekly bulletin archive. Setting <code>cache=False</code> bypasses both cached WRIS chunks and the cached weekly bulletin Parquet file.</td>
+</tr>
+<tr>
+<td><code>cache_dir</code></td>
+<td><code>str &#124; Path &#124; None</code></td>
+<td><code>None</code></td>
+<td>Override the local cache directory.</td>
+</tr>
+<tr>
+<td><code>offline</code></td>
+<td><code>bool</code></td>
+<td><code>False</code></td>
+<td>Use cached Parquet chunks and cached or local bulletin file only.</td>
+</tr>
+<tr>
+<td><code>proxy</code></td>
+<td><code>str &#124; None</code></td>
+<td><code>None</code></td>
+<td>Per-call proxy URL applied to both India-WRIS API calls and weekly bulletin downloads.</td>
+</tr>
+<tr>
+<td><code>bulletin_url</code></td>
+<td><code>str &#124; Path &#124; None</code></td>
+<td><code>None</code></td>
+<td>Override the weekly bulletin Parquet URL or local file path (overrides <code>wris.configure(bulletin_url=...)</code> and <code>WRIS_BULLETIN_URL</code>).</td>
+</tr>
+<tr>
+<td><code>progress</code></td>
+<td><code>bool &#124; None</code></td>
+<td><code>None</code></td>
+<td>Show/hide progress bar.</td>
+</tr>
+<tr>
+<td><code>out</code></td>
+<td><code>str &#124; Path &#124; None</code></td>
+<td><code>None</code></td>
+<td>Export output path (<code>.parquet</code>, <code>.csv</code>, <code>.json</code>, <code>.geojson</code>).</td>
+</tr>
+<tr>
+<td><code>client</code></td>
+<td><code>WrisClient &#124; None</code></td>
+<td><code>None</code></td>
+<td>Optional reusable <a href="#wrisclient"><code>WrisClient</code></a> instance.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Returns:</strong> <code>pd.DataFrame</code> sorted by <code>["reservoir_id", "reservoir_name", "date"]</code> with 21 columns (plus <code>distance_km</code> when <code>near</code> is specified):</p>
+<p><code>reservoir_id</code>, <code>reservoir_name</code>, <code>date</code>, <code>level_m</code>, <code>storage_bcm</code>, <code>storage_pct</code>, <code>live_cap_bcm</code>, <code>frl_m</code>, <code>last_year_storage_bcm</code>, <code>normal_10yr_storage_bcm</code>, <code>agency</code>, <code>state</code>, <code>district</code>, <code>basin</code>, <code>sub_basin</code>, <code>latitude</code>, <code>longitude</code>, <code>source</code>, <code>cadence</code>, <code>raw_name</code>, <code>qc_flag</code>.</p>
+<p>See <a href="../../datasets/reservoir-storage/#quality-flags">Reservoir Storage — Quality Flags</a> for stitching rules and <code>qc_flag</code> definitions.</p>
+<p><strong><code>df.attrs</code>:</strong> <code>dataset</code> (<code>"reservoir"</code>), <code>agency</code>, <code>freq</code>, <code>sources</code>, <code>start</code>, <code>end</code>, <code>reservoir_count</code>, <code>chunks_cached</code>, <code>chunks_fetched</code>.</p>
+<p><strong>Warnings and Raises:</strong> Emits <code>UserWarning</code> when a CWC <code>freq="daily"</code> query overlaps the <code>2024-05-27</code>–<code>2025-05-26</code> blackout or partially crosses <code>2025-07-11</code>, and when a non-CWC <code>agency=</code> is combined with <code>near</code>, <code>bbox</code>, <code>basin</code>, or <code>sub_basin</code> (non-CWC India-WRIS records typically lack coordinate and basin metadata). Raises <code>ValueError</code>, <code>TypeError</code>, <a href="#exceptions"><code>LocationNotFoundError</code></a>, <a href="#exceptions"><code>AmbiguousLocationError</code></a>, <a href="#exceptions"><code>DataNotAvailableError</code></a>, <a href="#exceptions"><code>GeoBlockError</code></a>, <a href="#exceptions"><code>ApiError</code></a>.</p>
+<h3 id="wrisreservoir_operations"><code>wris.reservoir_operations</code><a class="headerlink" href="#wrisreservoir_operations" title="Permanent link">&para;</a></h3>
+<p>Fetch hourly and sub-daily operational reservoir hydrology (level, inflow, total reported and component outflows, rainfall, operational storage) from CWC's Flood Forecast System (<code>ffs.india-water.gov.in</code>, 145 inflow forecast dams). Iterable filter parameters (<code>name</code>, <code>state</code>, <code>district</code>, <code>basin</code>, <code>river</code>, <code>station_code</code>) accept a single string, list, tuple, set, pandas <code>Series</code> or <code>Index</code>, or NumPy array.</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">wris</span><span class="o">.</span><span class="n">reservoir_operations</span><span class="p">(</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Iterable</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>    <span class="o">*</span><span class="p">,</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>    <span class="n">state</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Iterable</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>    <span class="n">district</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Iterable</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>    <span class="n">basin</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Iterable</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>    <span class="n">river</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Iterable</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>    <span class="n">station_code</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Iterable</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>    <span class="n">near</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>    <span class="n">bbox</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-2-11"><a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>    <span class="n">start</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="nb">int</span> <span class="o">|</span> <span class="n">date</span> <span class="o">|</span> <span class="n">datetime</span> <span class="o">|</span> <span class="n">pd</span><span class="o">.</span><span class="n">Timestamp</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-2-12"><a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>    <span class="n">end</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="nb">int</span> <span class="o">|</span> <span class="n">date</span> <span class="o">|</span> <span class="n">datetime</span> <span class="o">|</span> <span class="n">pd</span><span class="o">.</span><span class="n">Timestamp</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-2-13"><a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>    <span class="n">raw</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+</span><span id="__span-2-14"><a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>    <span class="n">cache</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+</span><span id="__span-2-15"><a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>    <span class="n">cache_dir</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-2-16"><a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a>    <span class="n">offline</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+</span><span id="__span-2-17"><a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a>    <span class="n">proxy</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-2-18"><a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a>    <span class="n">progress</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-2-19"><a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a>    <span class="n">out</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-2-20"><a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a>    <span class="n">client</span><span class="p">:</span> <span class="n">FfsClient</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-2-21"><a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span>
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td><code>str &#124; Iterable[str] &#124; None</code></td>
+<td><code>None</code></td>
+<td>Dam name(s), aliases, NRLD <code>reservoir_id</code>(s), or FFS station code(s).</td>
+</tr>
+<tr>
+<td><code>state</code></td>
+<td><code>str &#124; Iterable[str] &#124; None</code></td>
+<td><code>None</code></td>
+<td>Filter FFS stations by state name(s).</td>
+</tr>
+<tr>
+<td><code>district</code></td>
+<td><code>str &#124; Iterable[str] &#124; None</code></td>
+<td><code>None</code></td>
+<td>Filter FFS stations by district name(s).</td>
+</tr>
+<tr>
+<td><code>basin</code></td>
+<td><code>str &#124; Iterable[str] &#124; None</code></td>
+<td><code>None</code></td>
+<td>Filter FFS stations by basin name(s).</td>
+</tr>
+<tr>
+<td><code>river</code></td>
+<td><code>str &#124; Iterable[str] &#124; None</code></td>
+<td><code>None</code></td>
+<td>Filter FFS stations by river name(s).</td>
+</tr>
+<tr>
+<td><code>station_code</code></td>
+<td><code>str &#124; Iterable[str] &#124; None</code></td>
+<td><code>None</code></td>
+<td>Explicit FFS station code(s) (e.g. <code>"029-MGD1"</code>). Trailing whitespace is handled transparently.</td>
+</tr>
+<tr>
+<td><code>near</code></td>
+<td><code>tuple[float, float, float] &#124; None</code></td>
+<td><code>None</code></td>
+<td>Radius filter <code>(latitude, longitude, radius_km)</code>. Filters matching FFS stations within the radius and attaches a <code>distance_km</code> column.</td>
+</tr>
+<tr>
+<td><code>bbox</code></td>
+<td><code>tuple[float, float, float, float] &#124; None</code></td>
+<td><code>None</code></td>
+<td>Inclusive bounding box <code>(min_lon, min_lat, max_lon, max_lat)</code>. Can be combined with <code>near</code> and location filters.</td>
+</tr>
+<tr>
+<td><code>start</code></td>
+<td><code>str &#124; int &#124; date &#124; datetime &#124; pd.Timestamp &#124; None</code></td>
+<td><code>None</code></td>
+<td>Start date/timestamp. Omitting both <code>start</code> and <code>end</code> returns the trailing 7 calendar days (<code>today - 6 days</code> at <code>00:00:00</code> through <code>today 23:59:59</code>). Passing <code>end</code> without <code>start</code> raises <code>ValueError</code>.</td>
+</tr>
+<tr>
+<td><code>end</code></td>
+<td><code>str &#124; int &#124; date &#124; datetime &#124; pd.Timestamp &#124; None</code></td>
+<td><code>None</code></td>
+<td>End date/timestamp (inclusive; date-only inputs expand to <code>23:59:59</code>). If <code>start</code> is given and <code>end</code> is <code>None</code>, resolves to today at <code>23:59:59</code>. Passing <code>end</code> without <code>start</code> raises <code>ValueError</code>.</td>
+</tr>
+<tr>
+<td><code>raw</code></td>
+<td><code>bool</code></td>
+<td><code>False</code></td>
+<td>If <code>False</code>, returns wide pivoted operational observations across core operational variables (<code>level_m</code>, <code>inflow_cumecs</code>, <code>outflow_cumecs</code>, <code>outflow_fou_cumecs</code>, <code>outflow_fol_cumecs</code>, <code>rainfall_mm</code>, <code>storage_mcm</code>). If <code>True</code>, returns all upstream FFS sensor codes in long format (reuses the same monthly cache).</td>
+</tr>
+<tr>
+<td><code>cache</code></td>
+<td><code>bool</code></td>
+<td><code>True</code></td>
+<td>Enable monthly per-station Parquet caching (<code>1 h</code> TTL for the current month; cached permanently for completed months).</td>
+</tr>
+<tr>
+<td><code>cache_dir</code></td>
+<td><code>str &#124; Path &#124; None</code></td>
+<td><code>None</code></td>
+<td>Override the local cache directory.</td>
+</tr>
+<tr>
+<td><code>offline</code></td>
+<td><code>bool</code></td>
+<td><code>False</code></td>
+<td>Read strictly from cached monthly chunks.</td>
+</tr>
+<tr>
+<td><code>proxy</code></td>
+<td><code>str &#124; None</code></td>
+<td><code>None</code></td>
+<td>Per-call proxy URL.</td>
+</tr>
+<tr>
+<td><code>progress</code></td>
+<td><code>bool &#124; None</code></td>
+<td><code>None</code></td>
+<td>Show/hide progress bar.</td>
+</tr>
+<tr>
+<td><code>out</code></td>
+<td><code>str &#124; Path &#124; None</code></td>
+<td><code>None</code></td>
+<td>Export output path (<code>.parquet</code>, <code>.csv</code>, <code>.json</code>, <code>.geojson</code>).</td>
+</tr>
+<tr>
+<td><code>client</code></td>
+<td><code>FfsClient &#124; None</code></td>
+<td><code>None</code></td>
+<td>Optional reusable <a href="#ffsclient"><code>FfsClient</code></a> instance.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Returns:</strong> <code>pd.DataFrame</code> (plus <code>distance_km</code> when <code>near</code> is specified):</p>
+<ul>
+<li><strong><code>raw=False</code> (21 columns):</strong> <code>reservoir_id</code>, <code>ffs_station_code</code>, <code>reservoir_name</code>, <code>datetime</code>, <code>level_m</code>, <code>inflow_cumecs</code>, <code>outflow_cumecs</code>, <code>outflow_fou_cumecs</code>, <code>outflow_fol_cumecs</code>, <code>rainfall_mm</code>, <code>storage_mcm</code>, <code>frl_m</code>, <code>mwl_m</code>, <code>state</code>, <code>district</code>, <code>basin</code>, <code>river</code>, <code>latitude</code>, <code>longitude</code>, <code>source</code>, <code>qc_flag</code>.</li>
+<li><strong><code>raw=True</code> (18 columns):</strong> <code>reservoir_id</code>, <code>ffs_station_code</code>, <code>reservoir_name</code>, <code>datetime</code>, <code>datatype_code</code>, <code>value</code>, <code>validated_value</code>, <code>raw_value</code>, <code>frl_m</code>, <code>mwl_m</code>, <code>state</code>, <code>district</code>, <code>basin</code>, <code>river</code>, <code>latitude</code>, <code>longitude</code>, <code>source</code>, <code>qc_flag</code>.</li>
+</ul>
+<p>See <a href="../../datasets/reservoir-operations/#quality-flags">Reservoir Operations — Quality Flags</a> for datatype mappings and <code>qc_flag</code> rules.</p>
+<p><strong><code>df.attrs</code>:</strong> <code>dataset</code> (<code>"reservoir_operations"</code>), <code>source</code> (<code>"ffs"</code>), <code>raw</code>, <code>start</code>, <code>end</code>, <code>station_count</code>, <code>chunks_cached</code>, <code>chunks_fetched</code>.</p>
+<p><strong>Raises:</strong> <code>ValueError</code>, <code>TypeError</code>, <a href="#exceptions"><code>LocationNotFoundError</code></a>, <a href="#exceptions"><code>AmbiguousLocationError</code></a>, <a href="#exceptions"><code>DataNotAvailableError</code></a> (including when a valid CWC reservoir has no FFS inflow station or valid filters match zero stations), <a href="#exceptions"><code>GeoBlockError</code></a>, <a href="#exceptions"><code>ApiError</code></a>.</p>
+<h3 id="wrisfetch"><code>wris.fetch</code><a class="headerlink" href="#wrisfetch" title="Permanent link">&para;</a></h3>
+<p>Generic dataset fetch entry point backing <code>wris.groundwater()</code> and all India-WRIS adapter-driven datasets. Iterable filter parameters (<code>state</code>, <code>district</code>, <code>basin</code>, <code>sub_basin</code>, <code>station</code>, <code>agency</code>) accept a single string, list, tuple, set, pandas <code>Series</code> or <code>Index</code>, or NumPy array.</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">wris</span><span class="o">.</span><span class="n">fetch</span><span class="p">(</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>    <span class="n">dataset</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>    <span class="o">*</span><span class="p">,</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>    <span class="n">state</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Iterable</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>    <span class="n">district</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Iterable</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>    <span class="n">basin</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Iterable</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>    <span class="n">sub_basin</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Iterable</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>    <span class="n">station</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Iterable</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>    <span class="n">near</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-3-10"><a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a>    <span class="n">bbox</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-3-11"><a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a>    <span class="n">start</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="nb">int</span> <span class="o">|</span> <span class="n">date</span> <span class="o">|</span> <span class="n">datetime</span> <span class="o">|</span> <span class="n">pd</span><span class="o">.</span><span class="n">Timestamp</span><span class="p">,</span>
+</span><span id="__span-3-12"><a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a>    <span class="n">end</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="nb">int</span> <span class="o">|</span> <span class="n">date</span> <span class="o">|</span> <span class="n">datetime</span> <span class="o">|</span> <span class="n">pd</span><span class="o">.</span><span class="n">Timestamp</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-3-13"><a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a>    <span class="n">agency</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Iterable</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-3-14"><a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a>    <span class="n">cache</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+</span><span id="__span-3-15"><a id="__codelineno-3-15" name="__codelineno-3-15" href="#__codelineno-3-15"></a>    <span class="n">cache_dir</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-3-16"><a id="__codelineno-3-16" name="__codelineno-3-16" href="#__codelineno-3-16"></a>    <span class="n">catalog_url</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-3-17"><a id="__codelineno-3-17" name="__codelineno-3-17" href="#__codelineno-3-17"></a>    <span class="n">offline</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+</span><span id="__span-3-18"><a id="__codelineno-3-18" name="__codelineno-3-18" href="#__codelineno-3-18"></a>    <span class="n">proxy</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-3-19"><a id="__codelineno-3-19" name="__codelineno-3-19" href="#__codelineno-3-19"></a>    <span class="n">progress</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-3-20"><a id="__codelineno-3-20" name="__codelineno-3-20" href="#__codelineno-3-20"></a>    <span class="n">out</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-3-21"><a id="__codelineno-3-21" name="__codelineno-3-21" href="#__codelineno-3-21"></a>    <span class="n">client</span><span class="p">:</span> <span class="n">WrisClient</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-3-22"><a id="__codelineno-3-22" name="__codelineno-3-22" href="#__codelineno-3-22"></a>    <span class="n">registry</span><span class="p">:</span> <span class="n">LocationRegistry</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-3-23"><a id="__codelineno-3-23" name="__codelineno-3-23" href="#__codelineno-3-23"></a>    <span class="o">**</span><span class="n">adapter_options</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
+</span><span id="__span-3-24"><a id="__codelineno-3-24" name="__codelineno-3-24" href="#__codelineno-3-24"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span>
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>dataset</code></td>
+<td><code>str</code></td>
+<td><em>(required)</em></td>
+<td>Registered dataset name or alias (see <a href="#wrislist_datasets"><code>wris.list_datasets</code></a>). Raises <code>ValueError</code> for <code>"reservoir"</code> and <code>"reservoir_operations"</code> (use <code>wris.reservoir()</code> or <code>wris.reservoir_operations()</code>).</td>
+</tr>
+<tr>
+<td><code>state</code> / <code>district</code></td>
+<td><code>str &#124; Iterable[str] &#124; None</code></td>
+<td><code>None</code></td>
+<td>Administrative query scope. Mutually exclusive with <code>station</code> (and with <code>basin</code>/<code>sub_basin</code> on non-groundwater datasets; for <code>"groundwater"</code>, may narrow catalog-backed queries).</td>
+</tr>
+<tr>
+<td><code>basin</code> / <code>sub_basin</code></td>
+<td><code>str &#124; Iterable[str] &#124; None</code></td>
+<td><code>None</code></td>
+<td>Watershed query scope. For <code>"groundwater"</code>, routes through the unified station catalog; for datasets exposing native WRIS basin endpoints, passes <code>basinName</code>/<code>tributaryName</code>. Mutually exclusive with <code>station</code>.</td>
+</tr>
+<tr>
+<td><code>station</code></td>
+<td><code>str &#124; Iterable[str] &#124; None</code></td>
+<td><code>None</code></td>
+<td>Station-code query scope. Mutually exclusive with <code>state</code>, <code>district</code>, <code>basin</code>, <code>sub_basin</code>, <code>near</code>, and <code>bbox</code>.</td>
+</tr>
+<tr>
+<td><code>near</code> / <code>bbox</code></td>
+<td>spatial tuples &#124; <code>None</code></td>
+<td><code>None</code></td>
+<td>Spatial routing filters (<code>(lat, lon, radius_km)</code> / <code>(min_lon, min_lat, max_lon, max_lat)</code>). Supported for <code>"groundwater"</code> via the unified station catalog; raises <code>ValueError</code> on datasets without catalog routing.</td>
+</tr>
+<tr>
+<td><code>start</code>, <code>end</code></td>
+<td>date-like</td>
+<td><code>start</code> required</td>
+<td>Query date range. <code>start</code> is required; if <code>end</code> is <code>None</code>, resolves to today's date (pass an explicit <code>end</code> to bound a single year or month).</td>
+</tr>
+<tr>
+<td><code>agency</code></td>
+<td><code>str &#124; Iterable[str] &#124; None</code></td>
+<td><code>None</code></td>
+<td>Reporting agency (<code>None</code> uses the dataset's default agency if defined; <code>"all"</code> discovers agencies per district).</td>
+</tr>
+<tr>
+<td><code>cache</code>, <code>cache_dir</code>, <code>offline</code></td>
+<td><code>bool</code> / <code>Path</code></td>
+<td><code>True</code> / <code>None</code> / <code>False</code></td>
+<td>Local Parquet chunk cache controls. On catalog-backed groundwater queries, <code>cache=False</code> also bypasses and refreshes the cached station catalog.</td>
+</tr>
+<tr>
+<td><code>catalog_url</code></td>
+<td><code>str &#124; Path &#124; None</code></td>
+<td><code>None</code></td>
+<td>Override the unified station catalog Parquet URL or local file path for catalog-routed queries.</td>
+</tr>
+<tr>
+<td><code>proxy</code>, <code>progress</code>, <code>out</code>, <code>client</code></td>
+<td>various</td>
+<td><code>None</code></td>
+<td>Network proxy (applied to WRIS requests and catalog downloads), progress display, output export (streams <code>.parquet</code>), and optional <code>WrisClient</code>.</td>
+</tr>
+<tr>
+<td><code>registry</code></td>
+<td><code>LocationRegistry &#124; None</code></td>
+<td><code>None</code></td>
+<td>Optional custom location registry override.</td>
+</tr>
+<tr>
+<td><code>**adapter_options</code></td>
+<td><code>Any</code></td>
+<td>—</td>
+<td>Dataset-specific adapter options (e.g. <code>mode</code>, <code>normalize_sign</code>, <code>include_elevation</code> for <code>"groundwater"</code>).</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Returns:</strong> Normalized <code>pd.DataFrame</code> from the dataset adapter with <code>df.attrs</code> containing <code>dataset</code>, <code>source</code>, <code>start</code>, <code>end</code>, <code>chunks_total</code>, <code>chunks_cached</code>, <code>chunks_fetched</code> (plus <code>catalog_stations_matched</code> on catalog-backed groundwater queries).</p>
+<p><strong>Raises:</strong> <code>ValueError</code>, <code>TypeError</code>, <a href="#exceptions"><code>LocationNotFoundError</code></a>, <a href="#exceptions"><code>AmbiguousLocationError</code></a>, <a href="#exceptions"><code>DataNotAvailableError</code></a>, <a href="#exceptions"><code>GeoBlockError</code></a>, <a href="#exceptions"><code>ApiError</code></a>.</p>
+<h2 id="discovery-and-spatial-filtering">Discovery and Spatial Filtering<a class="headerlink" href="#discovery-and-spatial-filtering" title="Permanent link">&para;</a></h2>
+<h3 id="wrislocations"><code>wris.locations</code><a class="headerlink" href="#wrislocations" title="Permanent link">&para;</a></h3>
+<p>Browse and search bundled location catalogs offline for a specific dataset (zero network calls).</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">wris</span><span class="o">.</span><span class="n">locations</span><span class="p">(</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>    <span class="n">dataset</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>    <span class="n">level</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>    <span class="o">*</span><span class="p">,</span>
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>    <span class="n">state</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>    <span class="n">basin</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>    <span class="n">search</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span>
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>dataset</code></td>
+<td><code>str</code></td>
+<td><em>(required)</em></td>
+<td>Dataset name: <code>"groundwater"</code>, <code>"reservoir"</code>, or <code>"reservoir_operations"</code> (alias <code>"operations"</code>). Registered datasets without bundled locations yet (such as <code>"snowfall"</code>) raise <a href="#exceptions"><code>DataNotAvailableError</code></a>.</td>
+</tr>
+<tr>
+<td><code>level</code></td>
+<td><code>str &#124; None</code></td>
+<td><code>None</code></td>
+<td>Geographic level to list; valid values depend on <code>dataset</code> (see below). When <code>None</code>, inferred as <code>"district"</code> if <code>state</code> is given, <code>"sub_basin"</code> (or <code>"river"</code> for <code>"reservoir_operations"</code>) if <code>basin</code> is given, and <code>"state"</code> otherwise.</td>
+</tr>
+<tr>
+<td><code>state</code></td>
+<td><code>str &#124; None</code></td>
+<td><code>None</code></td>
+<td>Restrict results to a single state (aliases supported). Infers <code>level="district"</code> when <code>level</code> is <code>None</code>.</td>
+</tr>
+<tr>
+<td><code>basin</code></td>
+<td><code>str &#124; None</code></td>
+<td><code>None</code></td>
+<td>Restrict results to a single river basin (aliases and WRIS basin codes supported; applies to <code>"groundwater"</code> <code>basin</code>/<code>sub_basin</code>, <code>"reservoir"</code>, and <code>"reservoir_operations"</code>). Infers <code>level="sub_basin"</code> (or <code>"river"</code> for <code>"reservoir_operations"</code>) when <code>level</code> is <code>None</code>.</td>
+</tr>
+<tr>
+<td><code>search</code></td>
+<td><code>str &#124; None</code></td>
+<td><code>None</code></td>
+<td>Case-insensitive substring/alias filter.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Supported Datasets, Levels, and Returned Columns (<code>pd.DataFrame</code>):</strong></p>
+<table>
+<thead>
+<tr>
+<th>Dataset</th>
+<th><code>level</code></th>
+<th>Returned Columns</th>
+<th>Coverage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>"groundwater"</code></td>
+<td><code>"state"</code> <em>(default)</em></td>
+<td><code>state</code>, <code>state_code</code>, <code>district_count</code></td>
+<td>32 states / UTs</td>
+</tr>
+<tr>
+<td><code>"groundwater"</code></td>
+<td><code>"district"</code></td>
+<td><code>district</code>, <code>state</code>, <code>state_code</code>, <code>district_ids</code></td>
+<td>705 districts</td>
+</tr>
+<tr>
+<td><code>"groundwater"</code></td>
+<td><code>"basin"</code></td>
+<td><code>basin</code>, <code>basin_code</code>, <code>basin_wris</code>, <code>sub_basin_count</code></td>
+<td>25 WRIS river basins</td>
+</tr>
+<tr>
+<td><code>"groundwater"</code></td>
+<td><code>"sub_basin"</code></td>
+<td><code>basin</code>, <code>basin_code</code>, <code>sub_basin</code></td>
+<td>99 WRIS sub-basins</td>
+</tr>
+<tr>
+<td><code>"reservoir"</code></td>
+<td><code>"state"</code> <em>(default)</em></td>
+<td><code>state</code>, <code>reservoir_count</code></td>
+<td>24 states</td>
+</tr>
+<tr>
+<td><code>"reservoir"</code></td>
+<td><code>"district"</code></td>
+<td><code>state</code>, <code>district</code>, <code>reservoir_count</code></td>
+<td>Districts with CWC reservoirs</td>
+</tr>
+<tr>
+<td><code>"reservoir"</code></td>
+<td><code>"basin"</code></td>
+<td><code>basin</code>, <code>reservoir_count</code></td>
+<td>20 river basins</td>
+</tr>
+<tr>
+<td><code>"reservoir"</code></td>
+<td><code>"sub_basin"</code></td>
+<td><code>basin</code>, <code>sub_basin</code>, <code>reservoir_count</code></td>
+<td>Sub-basins with CWC reservoirs</td>
+</tr>
+<tr>
+<td><code>"reservoir_operations"</code></td>
+<td><code>"state"</code> <em>(default)</em></td>
+<td><code>state</code>, <code>station_count</code></td>
+<td>States with CWC FFS stations</td>
+</tr>
+<tr>
+<td><code>"reservoir_operations"</code></td>
+<td><code>"district"</code></td>
+<td><code>state</code>, <code>district</code>, <code>station_count</code></td>
+<td>Districts with CWC FFS stations</td>
+</tr>
+<tr>
+<td><code>"reservoir_operations"</code></td>
+<td><code>"basin"</code></td>
+<td><code>basin</code>, <code>station_count</code></td>
+<td>19 river basins</td>
+</tr>
+<tr>
+<td><code>"reservoir_operations"</code></td>
+<td><code>"river"</code></td>
+<td><code>river</code>, <code>station_count</code></td>
+<td>Rivers with CWC FFS stations</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Raises:</strong> <code>ValueError</code> (unknown <code>dataset</code>, unsupported <code>level</code>, or both <code>state=</code> and <code>basin=</code> passed with <code>level=None</code>), <a href="#exceptions"><code>DataNotAvailableError</code></a> (registered future dataset without bundled location metadata yet, e.g. <code>"snowfall"</code>), <a href="#exceptions"><code>LocationNotFoundError</code></a> (unknown <code>state</code> or <code>basin</code>).</p>
+<h3 id="wrisagencies"><code>wris.agencies</code><a class="headerlink" href="#wrisagencies" title="Permanent link">&para;</a></h3>
+<p>Browse and search bundled reporting agencies offline for a specific dataset (zero network calls).</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">wris</span><span class="o">.</span><span class="n">agencies</span><span class="p">(</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>    <span class="n">dataset</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>    <span class="o">*</span><span class="p">,</span>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>    <span class="n">state</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Iterable</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>    <span class="n">search</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span>
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>dataset</code></td>
+<td><code>str</code></td>
+<td><em>(required)</em></td>
+<td>Dataset name: <code>"groundwater"</code> (27 central and state agencies across 32 states and UTs), <code>"reservoir"</code> (<code>CWC</code>, <code>APWRIMS</code>, <code>Gujarat</code> across 24 states), or <code>"reservoir_operations"</code> (<code>CWC</code> across 22 states). Registered datasets without a bundled agency directory yet raise <a href="#exceptions"><code>DataNotAvailableError</code></a>.</td>
+</tr>
+<tr>
+<td><code>state</code></td>
+<td><code>str &#124; Iterable[str] &#124; None</code></td>
+<td><code>None</code></td>
+<td>Restrict results to one or more states (aliases supported).</td>
+</tr>
+<tr>
+<td><code>search</code></td>
+<td><code>str &#124; None</code></td>
+<td><code>None</code></td>
+<td>Case-insensitive substring filter across agency and state names.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Returns:</strong> <code>pd.DataFrame</code> sorted by <code>["state", "agency"]</code> with 2 columns: <code>agency</code>, <code>state</code>.</p>
+<p><strong>Raises:</strong> <code>ValueError</code> (unknown <code>dataset</code>), <code>TypeError</code>, <a href="#exceptions"><code>DataNotAvailableError</code></a> (dataset without a bundled agency directory yet), <a href="#exceptions"><code>LocationNotFoundError</code></a> (unknown <code>state</code>).</p>
+<h3 id="wrisreservoirs"><code>wris.reservoirs</code><a class="headerlink" href="#wrisreservoirs" title="Permanent link">&para;</a></h3>
+<p>Browse and spatially filter the bundled CWC reservoir catalog (<code>178</code> national reservoirs) or the CWC FFS operational inflow station catalog (<code>145</code> dams) offline (zero network calls). Iterable filter parameters (<code>state</code>, <code>district</code>, <code>basin</code>, <code>sub_basin</code>, <code>river</code>) accept a single string, list, tuple, set, pandas <code>Series</code> or <code>Index</code>, or NumPy array.</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">wris</span><span class="o">.</span><span class="n">reservoirs</span><span class="p">(</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>    <span class="o">*</span><span class="p">,</span>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>    <span class="n">state</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Iterable</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>    <span class="n">district</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Iterable</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>    <span class="n">basin</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Iterable</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>    <span class="n">sub_basin</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Iterable</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>    <span class="n">river</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Iterable</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-6-8"><a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>    <span class="n">search</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-6-9"><a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a>    <span class="n">near</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-6-10"><a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a>    <span class="n">bbox</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-6-11"><a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a>    <span class="n">operations</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+</span><span id="__span-6-12"><a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span>
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>state</code></td>
+<td><code>str &#124; Iterable[str] &#124; None</code></td>
+<td><code>None</code></td>
+<td>Filter by state name(s) or alias(es).</td>
+</tr>
+<tr>
+<td><code>district</code></td>
+<td><code>str &#124; Iterable[str] &#124; None</code></td>
+<td><code>None</code></td>
+<td>Filter by district name(s) or alias(es).</td>
+</tr>
+<tr>
+<td><code>basin</code></td>
+<td><code>str &#124; Iterable[str] &#124; None</code></td>
+<td><code>None</code></td>
+<td>Filter by river basin name(s) or alias(es).</td>
+</tr>
+<tr>
+<td><code>sub_basin</code></td>
+<td><code>str &#124; Iterable[str] &#124; None</code></td>
+<td><code>None</code></td>
+<td>Filter by sub-basin name(s) (<code>operations=False</code> only).</td>
+</tr>
+<tr>
+<td><code>river</code></td>
+<td><code>str &#124; Iterable[str] &#124; None</code></td>
+<td><code>None</code></td>
+<td>Filter by river name(s) (<code>operations=True</code> only).</td>
+</tr>
+<tr>
+<td><code>search</code></td>
+<td><code>str &#124; None</code></td>
+<td><code>None</code></td>
+<td>Substring filter across names, aliases, IDs, states, districts, basins, and rivers.</td>
+</tr>
+<tr>
+<td><code>near</code></td>
+<td><code>tuple[float, float, float] &#124; None</code></td>
+<td><code>None</code></td>
+<td>Radius filter <code>(latitude, longitude, radius_km)</code>. Adds <code>distance_km</code> and sorts nearest-first.</td>
+</tr>
+<tr>
+<td><code>bbox</code></td>
+<td><code>tuple[float, float, float, float] &#124; None</code></td>
+<td><code>None</code></td>
+<td>Bounding box <code>(min_lon, min_lat, max_lon, max_lat)</code>.</td>
+</tr>
+<tr>
+<td><code>operations</code></td>
+<td><code>bool</code></td>
+<td><code>False</code></td>
+<td>If <code>False</code>, returns the 178-dam CWC registry. If <code>True</code>, returns the 145-dam CWC FFS operational inflow catalog.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Returns:</strong> <code>pd.DataFrame</code> (plus <code>distance_km</code> when <code>near</code> is specified):</p>
+<ul>
+<li><code>operations=False</code> (13 columns): <code>reservoir_id</code>, <code>reservoir_name</code>, <code>state</code>, <code>district</code>, <code>basin</code>, <code>sub_basin</code>, <code>frl_m</code>, <code>live_cap_bcm</code>, <code>latitude</code>, <code>longitude</code>, <code>wris_name</code>, <code>has_wris_history</code>, <code>ffs_station_code</code>.</li>
+<li><code>operations=True</code> (12 columns): <code>ffs_station_code</code>, <code>reservoir_id</code>, <code>reservoir_name</code>, <code>state</code>, <code>district</code>, <code>basin</code>, <code>river</code>, <code>frl_m</code>, <code>mwl_m</code>, <code>latitude</code>, <code>longitude</code>, <code>str_unreconciled</code>.</li>
+</ul>
+<p><strong>Raises:</strong> <a href="#exceptions"><code>LocationNotFoundError</code></a>, <code>ValueError</code> (invalid <code>near</code>/<code>bbox</code>), <code>TypeError</code>.</p>
+<h3 id="wrisstations"><code>wris.stations</code><a class="headerlink" href="#wrisstations" title="Permanent link">&para;</a></h3>
+<p>Discover monitoring stations for a dataset. For <code>dataset="reservoir"</code>, delegates to <code>wris.reservoirs()</code> with full iterable filter support. For <code>dataset="reservoir_operations"</code>, delegates to <code>wris.reservoirs(operations=True)</code>. For <code>dataset="groundwater"</code> (default), all calls query the cached unified station catalog (<code>station_catalog.parquet</code>, <code>55,415</code> groundwater wells), returning a uniform 19-column table with coordinates, basin, sub-basin, mode, and well details without requiring an Indian proxy.</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="n">wris</span><span class="o">.</span><span class="n">stations</span><span class="p">(</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>    <span class="n">dataset</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"groundwater"</span><span class="p">,</span>
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>    <span class="o">*</span><span class="p">,</span>
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>    <span class="n">state</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Iterable</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>    <span class="n">district</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Iterable</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>    <span class="n">basin</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Iterable</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-7-7"><a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a>    <span class="n">sub_basin</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Iterable</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-7-8"><a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a>    <span class="n">search</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-7-9"><a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a>    <span class="n">agency</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Iterable</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-7-10"><a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a>    <span class="n">mode</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"all"</span><span class="p">,</span>
+</span><span id="__span-7-11"><a id="__codelineno-7-11" name="__codelineno-7-11" href="#__codelineno-7-11"></a>    <span class="n">start</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="nb">int</span> <span class="o">|</span> <span class="n">date</span> <span class="o">|</span> <span class="n">datetime</span> <span class="o">|</span> <span class="n">pd</span><span class="o">.</span><span class="n">Timestamp</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-7-12"><a id="__codelineno-7-12" name="__codelineno-7-12" href="#__codelineno-7-12"></a>    <span class="n">end</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="nb">int</span> <span class="o">|</span> <span class="n">date</span> <span class="o">|</span> <span class="n">datetime</span> <span class="o">|</span> <span class="n">pd</span><span class="o">.</span><span class="n">Timestamp</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-7-13"><a id="__codelineno-7-13" name="__codelineno-7-13" href="#__codelineno-7-13"></a>    <span class="n">near</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-7-14"><a id="__codelineno-7-14" name="__codelineno-7-14" href="#__codelineno-7-14"></a>    <span class="n">bbox</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-7-15"><a id="__codelineno-7-15" name="__codelineno-7-15" href="#__codelineno-7-15"></a>    <span class="n">cache_dir</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-7-16"><a id="__codelineno-7-16" name="__codelineno-7-16" href="#__codelineno-7-16"></a>    <span class="n">catalog_url</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-7-17"><a id="__codelineno-7-17" name="__codelineno-7-17" href="#__codelineno-7-17"></a>    <span class="n">offline</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+</span><span id="__span-7-18"><a id="__codelineno-7-18" name="__codelineno-7-18" href="#__codelineno-7-18"></a>    <span class="n">proxy</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-7-19"><a id="__codelineno-7-19" name="__codelineno-7-19" href="#__codelineno-7-19"></a>    <span class="n">client</span><span class="p">:</span> <span class="n">WrisClient</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-7-20"><a id="__codelineno-7-20" name="__codelineno-7-20" href="#__codelineno-7-20"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span>
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>dataset</code></td>
+<td><code>str</code></td>
+<td><code>"groundwater"</code></td>
+<td>Registered dataset name or alias (including <code>"reservoir"</code> and <code>"reservoir_operations"</code>).</td>
+</tr>
+<tr>
+<td><code>state</code></td>
+<td><code>str &#124; Iterable[str] &#124; None</code></td>
+<td><code>None</code></td>
+<td>State name(s). Optional for <code>"groundwater"</code>, <code>"reservoir"</code>, and <code>"reservoir_operations"</code> (omit all location filters to return the full pan-India catalog).</td>
+</tr>
+<tr>
+<td><code>district</code></td>
+<td><code>str &#124; Iterable[str] &#124; None</code></td>
+<td><code>None</code></td>
+<td>District name(s).</td>
+</tr>
+<tr>
+<td><code>basin</code>, <code>sub_basin</code></td>
+<td><code>str &#124; Iterable[str] &#124; None</code></td>
+<td><code>None</code></td>
+<td>River basin / sub-basin filter(s). Supported for <code>"groundwater"</code>, <code>"reservoir"</code> (<code>basin</code> and <code>sub_basin</code>), and <code>"reservoir_operations"</code> (<code>basin</code>).</td>
+</tr>
+<tr>
+<td><code>search</code></td>
+<td><code>str &#124; None</code></td>
+<td><code>None</code></td>
+<td>Case-insensitive substring filter across station codes, names, districts, basins, and sub-basins.</td>
+</tr>
+<tr>
+<td><code>agency</code></td>
+<td><code>str &#124; Iterable[str] &#124; None</code></td>
+<td><code>None</code></td>
+<td>Agency filter. For <code>"groundwater"</code>, <code>None</code> and <code>"all"</code> both return all agencies in the station catalog.</td>
+</tr>
+<tr>
+<td><code>mode</code></td>
+<td><code>str</code></td>
+<td><code>"all"</code></td>
+<td><code>"all"</code>, <code>"manual"</code>, or <code>"telemetric"</code>.</td>
+</tr>
+<tr>
+<td><code>start</code>, <code>end</code></td>
+<td><code>date-like &#124; None</code></td>
+<td><code>None</code></td>
+<td>Ignored for <code>"groundwater"</code>, <code>"reservoir"</code>, and <code>"reservoir_operations"</code>. On other adapter-backed India-WRIS datasets, passing <code>start</code> fetches observations and returns deduplicated stations via <code>stations.from_dataframe()</code>.</td>
+</tr>
+<tr>
+<td><code>near</code>, <code>bbox</code></td>
+<td><code>spatial tuples &#124; None</code></td>
+<td><code>None</code></td>
+<td>Spatial filters applied directly to the unified station catalog for <code>"groundwater"</code> and to bundled registries offline for <code>"reservoir"</code> and <code>"reservoir_operations"</code>.</td>
+</tr>
+<tr>
+<td><code>cache_dir</code></td>
+<td><code>str &#124; Path &#124; None</code></td>
+<td><code>None</code></td>
+<td>Override the local cache directory for the cached station catalog.</td>
+</tr>
+<tr>
+<td><code>catalog_url</code></td>
+<td><code>str &#124; Path &#124; None</code></td>
+<td><code>None</code></td>
+<td>Override the unified station catalog Parquet URL or local file path for <code>"groundwater"</code>.</td>
+</tr>
+<tr>
+<td><code>offline</code></td>
+<td><code>bool</code></td>
+<td><code>False</code></td>
+<td>Serve strictly from local cache or cached station catalog without network calls.</td>
+</tr>
+<tr>
+<td><code>proxy</code>, <code>client</code></td>
+<td><code>str</code> / <code>WrisClient</code></td>
+<td><code>None</code></td>
+<td>Optional proxy (applied to station catalog downloads) or reusable client for non-groundwater WRIS master-API lookups.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Returns:</strong> <code>pd.DataFrame</code>:</p>
+<ul>
+<li><code>dataset="reservoir"</code>: same columns as <a href="#wrisreservoirs"><code>wris.reservoirs()</code></a>.</li>
+<li><code>dataset="reservoir_operations"</code>: same columns as <a href="#wrisreservoirs"><code>wris.reservoirs(operations=True)</code></a>.</li>
+<li><code>dataset="groundwater"</code>: uniform 19-column catalog schema (<code>dataset</code>, <code>station_code</code>, <code>station_name</code>, <code>agency</code>, <code>state</code>, <code>district</code>, <code>basin</code>, <code>sub_basin</code>, <code>latitude</code>, <code>longitude</code>, <code>mode</code>, <code>well_type</code>, <code>well_depth_m</code>, <code>aquifer_type</code>, <code>station_status</code>, <code>reservoir_id</code>, <code>ffs_station_code</code>, <code>frl_m</code>, <code>live_cap_bcm</code>, plus <code>distance_km</code> when <code>near</code> is specified).</li>
+<li>Other India-WRIS datasets: master API schema (<code>station_code</code>, <code>station_name</code>, <code>agency</code>, <code>state</code>, <code>district</code>, <code>district_id</code>, <code>telemetric</code>) when <code>start=None</code>, or the output of <code>wris.stations.from_dataframe()</code> when <code>start</code> is provided.</li>
+</ul>
+<p><strong>Raises:</strong> <code>ValueError</code>, <code>TypeError</code>, <a href="#exceptions"><code>LocationNotFoundError</code></a>, <a href="#exceptions"><code>AmbiguousLocationError</code></a>, <a href="#exceptions"><code>DataNotAvailableError</code></a>, <a href="#exceptions"><code>GeoBlockError</code></a>, <a href="#exceptions"><code>ApiError</code></a>.</p>
+<h4 id="wrisstationsfrom_dataframe"><code>wris.stations.from_dataframe</code><a class="headerlink" href="#wrisstationsfrom_dataframe" title="Permanent link">&para;</a></h4>
+<p>Extract a deduplicated station or reservoir metadata table from an already-fetched observation <code>DataFrame</code> (zero network calls). Automatically detects the identifier column across groundwater (<code>station_code</code>), reservoir operations (<code>ffs_station_code</code>), and reservoir storage (<code>reservoir_id</code>, falling back to <code>reservoir_name</code> when <code>reservoir_id</code> is absent or entirely null).</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="n">wris</span><span class="o">.</span><span class="n">stations</span><span class="o">.</span><span class="n">from_dataframe</span><span class="p">(</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>    <span class="n">df</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span>
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>    <span class="o">*</span><span class="p">,</span>
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>    <span class="n">near</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>    <span class="n">bbox</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-8-6"><a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span>
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>df</code></td>
+<td><code>pd.DataFrame</code></td>
+<td><em>(required)</em></td>
+<td>Observation frame containing at least one recognized identifier column (<code>station_code</code>, <code>ffs_station_code</code>, <code>reservoir_id</code>, or <code>reservoir_name</code>).</td>
+</tr>
+<tr>
+<td><code>near</code></td>
+<td><code>tuple[float, float, float] &#124; None</code></td>
+<td><code>None</code></td>
+<td>Optional radius filter <code>(latitude, longitude, radius_km)</code>.</td>
+</tr>
+<tr>
+<td><code>bbox</code></td>
+<td><code>tuple[float, float, float, float] &#124; None</code></td>
+<td><code>None</code></td>
+<td>Optional bounding box <code>(min_lon, min_lat, max_lon, max_lat)</code>.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Returns:</strong> Deduplicated <code>pd.DataFrame</code> keyed by the detected identifier column (plus <code>agency</code> when present, and <code>reservoir_name</code> if <code>reservoir_id</code> has missing values), preferring rows with valid coordinates. Preserves whichever metadata columns exist in <code>df</code> from <code>("station_code", "station_name", "ffs_station_code", "reservoir_id", "reservoir_name", "agency", "state", "district", "basin", "sub_basin", "river", "tehsil", "block", "village", "latitude", "longitude", "frl_m", "mwl_m", "live_cap_bcm", "well_type", "well_depth_m", "aquifer_type", "station_status", "mode")</code>, appends per-station completeness columns <code>n_obs</code> (<code>int64</code>), <code>first_date</code> (<code>datetime64[ns]</code>), <code>last_date</code> (<code>datetime64[ns]</code>), and <code>n_flagged</code> (<code>int64</code>), and appends <code>distance_km</code> if <code>near</code> is specified.</p>
+<p><strong>Raises:</strong> <code>KeyError</code> (no recognized identifier column present), <code>ValueError</code> (invalid <code>near</code>/<code>bbox</code>).</p>
+<h3 id="wrisfilter_spatial"><code>wris.filter_spatial</code><a class="headerlink" href="#wrisfilter_spatial" title="Permanent link">&para;</a></h3>
+<p>Filter any <code>DataFrame</code> with latitude/longitude columns by Haversine radius (<code>near</code>) and/or bounding box (<code>bbox</code>).</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="n">wris</span><span class="o">.</span><span class="n">filter_spatial</span><span class="p">(</span>
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>    <span class="n">df</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span>
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>    <span class="o">*</span><span class="p">,</span>
+</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>    <span class="n">near</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>    <span class="n">bbox</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-9-6"><a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a>    <span class="n">lat_col</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"latitude"</span><span class="p">,</span>
+</span><span id="__span-9-7"><a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a>    <span class="n">lon_col</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"longitude"</span><span class="p">,</span>
+</span><span id="__span-9-8"><a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span>
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>df</code></td>
+<td><code>pd.DataFrame</code></td>
+<td><em>(required)</em></td>
+<td>Input table containing coordinate columns.</td>
+</tr>
+<tr>
+<td><code>near</code></td>
+<td><code>tuple[float, float, float] &#124; None</code></td>
+<td><code>None</code></td>
+<td><code>(latitude, longitude, radius_km)</code> using mean Earth radius <code>6371.0088 km</code>. Adds <code>distance_km</code> and sorts nearest-first.</td>
+</tr>
+<tr>
+<td><code>bbox</code></td>
+<td><code>tuple[float, float, float, float] &#124; None</code></td>
+<td><code>None</code></td>
+<td>Inclusive <code>(min_lon, min_lat, max_lon, max_lat)</code> filter. Can be combined with <code>near</code>.</td>
+</tr>
+<tr>
+<td><code>lat_col</code></td>
+<td><code>str</code></td>
+<td><code>"latitude"</code></td>
+<td>Name of the latitude column.</td>
+</tr>
+<tr>
+<td><code>lon_col</code></td>
+<td><code>str</code></td>
+<td><code>"longitude"</code></td>
+<td>Name of the longitude column.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Returns:</strong> Filtered <code>pd.DataFrame</code> copy with reset index (and <code>distance_km</code> column when <code>near</code> is used). Rows with missing/non-numeric coordinates are excluded when either filter is applied.</p>
+<p><strong>Raises:</strong> <code>ValueError</code> (invalid <code>near</code>/<code>bbox</code> bounds or tuple length), <code>KeyError</code> (missing coordinate columns).</p>
+<h3 id="wrislist_datasets"><code>wris.list_datasets</code><a class="headerlink" href="#wrislist_datasets" title="Permanent link">&para;</a></h3>
+<p>List all official dataset names registered in <code>wrislib</code>.</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="n">wris</span><span class="o">.</span><span class="n">list_datasets</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span>
+</span></code></pre></div>
+<p><strong>Returns:</strong> <code>list[str]</code> of the 15 registered dataset keys (<code>groundwater</code>, <code>reservoir</code>, <code>reservoir_operations</code>, plus 12 additional India-WRIS keys).</p>
+<h2 id="transforms-and-export">Transforms and Export<a class="headerlink" href="#transforms-and-export" title="Permanent link">&para;</a></h2>
+<h3 id="wristo_wide"><code>wris.to_wide</code><a class="headerlink" href="#wristo_wide" title="Permanent link">&para;</a></h3>
+<p>Pivot a tidy observation <code>DataFrame</code> into a wide time-series matrix (timestamps as index, stations/reservoirs as columns), optionally resampling to a regular frequency.</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="n">wris</span><span class="o">.</span><span class="n">to_wide</span><span class="p">(</span>
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>    <span class="n">df</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span>
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>    <span class="o">*</span><span class="p">,</span>
+</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>    <span class="n">value_col</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"depth_m"</span><span class="p">,</span>
+</span><span id="__span-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a>    <span class="n">index_col</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-11-6"><a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a>    <span class="n">columns_col</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-11-7"><a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a>    <span class="n">freq</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-11-8"><a id="__codelineno-11-8" name="__codelineno-11-8" href="#__codelineno-11-8"></a>    <span class="n">agg</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"mean"</span><span class="p">,</span>
+</span><span id="__span-11-9"><a id="__codelineno-11-9" name="__codelineno-11-9" href="#__codelineno-11-9"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span>
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>df</code></td>
+<td><code>pd.DataFrame</code></td>
+<td><em>(required)</em></td>
+<td>Input observation table.</td>
+</tr>
+<tr>
+<td><code>value_col</code></td>
+<td><code>str</code></td>
+<td><code>"depth_m"</code></td>
+<td>Numeric value column to pivot (e.g. <code>"storage_bcm"</code>, <code>"level_m"</code>).</td>
+</tr>
+<tr>
+<td><code>index_col</code></td>
+<td><code>str &#124; None</code></td>
+<td><code>None</code></td>
+<td>Timestamp/date column. When <code>None</code>, auto-detects in order: <code>"datetime"</code> → <code>"date"</code>.</td>
+</tr>
+<tr>
+<td><code>columns_col</code></td>
+<td><code>str &#124; None</code></td>
+<td><code>None</code></td>
+<td>Identifier column becoming output columns. When <code>None</code>, auto-detects in order: <code>"station_code"</code> → <code>"ffs_station_code"</code> → <code>"reservoir_id"</code> → <code>"reservoir_name"</code>, automatically falling back from <code>"reservoir_id"</code> to <code>"reservoir_name"</code> (with <code>UserWarning</code>) when <code>"reservoir_id"</code> contains missing values.</td>
+</tr>
+<tr>
+<td><code>freq</code></td>
+<td><code>str &#124; None</code></td>
+<td><code>None</code></td>
+<td>Optional pandas resample rule (e.g. <code>"D"</code>, <code>"W"</code>, <code>"ME"</code>, <code>"QE"</code>).</td>
+</tr>
+<tr>
+<td><code>agg</code></td>
+<td><code>str</code></td>
+<td><code>"mean"</code></td>
+<td>Aggregation function name (<code>"mean"</code>, <code>"median"</code>, <code>"min"</code>, <code>"max"</code>, <code>"last"</code>, etc.).</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Returns:</strong> <code>pd.DataFrame</code> with a sorted <code>DatetimeIndex</code> named after the resolved <code>index_col</code> and columns named after the resolved <code>columns_col</code>.</p>
+<p><strong>Warnings and Raises:</strong> Emits <code>UserWarning</code> when falling back from nullable <code>reservoir_id</code> to <code>reservoir_name</code>, when multiple <code>datatype_code</code> values collide per station (such as West Bengal <code>GGD</code> and <code>GGS</code> series), or when duplicate <code>reservoir_name</code> values span multiple states. Raises <code>KeyError</code> (missing resolved <code>index_col</code>, <code>columns_col</code>, or <code>value_col</code>).</p>
+<h3 id="wrisseasonal_summary"><code>wris.seasonal_summary</code><a class="headerlink" href="#wrisseasonal_summary" title="Permanent link">&para;</a></h3>
+<p>Aggregate observations into India's four hydrological seasons (<code>winter</code>: Jan–Feb, <code>pre_monsoon</code>: Mar–May, <code>monsoon</code>: Jun–Sep, <code>post_monsoon</code>: Oct–Dec).</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="n">wris</span><span class="o">.</span><span class="n">seasonal_summary</span><span class="p">(</span>
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>    <span class="n">df</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span>
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>    <span class="o">*</span><span class="p">,</span>
+</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>    <span class="n">value_col</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"depth_m"</span><span class="p">,</span>
+</span><span id="__span-12-5"><a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a>    <span class="n">datetime_col</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-12-6"><a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a>    <span class="n">agg</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"mean"</span><span class="p">,</span>
+</span><span id="__span-12-7"><a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a>    <span class="n">pivot</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+</span><span id="__span-12-8"><a id="__codelineno-12-8" name="__codelineno-12-8" href="#__codelineno-12-8"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span>
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>df</code></td>
+<td><code>pd.DataFrame</code></td>
+<td><em>(required)</em></td>
+<td>Input observation table.</td>
+</tr>
+<tr>
+<td><code>value_col</code></td>
+<td><code>str</code></td>
+<td><code>"depth_m"</code></td>
+<td>Numeric value column to aggregate.</td>
+</tr>
+<tr>
+<td><code>datetime_col</code></td>
+<td><code>str &#124; None</code></td>
+<td><code>None</code></td>
+<td>Timestamp/date column. When <code>None</code>, auto-detects in order: <code>"datetime"</code> → <code>"date"</code>.</td>
+</tr>
+<tr>
+<td><code>agg</code></td>
+<td><code>str</code></td>
+<td><code>"mean"</code></td>
+<td>Aggregation applied within each <code>(station, year, season)</code> group.</td>
+</tr>
+<tr>
+<td><code>pivot</code></td>
+<td><code>bool</code></td>
+<td><code>False</code></td>
+<td>If <code>False</code>, returns tidy rows with <code>year</code>, <code>season</code>, <code>value</code>, <code>count</code>. If <code>True</code>, pivots seasons into chronologically ordered <code>{year}_{season}</code> columns.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Returns:</strong> <code>pd.DataFrame</code> preserving any present metadata columns from <code>("station_code", "station_name", "reservoir_id", "reservoir_name", "ffs_station_code", "state", "district", "basin", "sub_basin", "river", "agency", "mode", "latitude", "longitude")</code>:</p>
+<ul>
+<li><code>pivot=False</code>: <code>[*meta_cols, "year", "season", "value", "count"]</code>.</li>
+<li><code>pivot=True</code>: <code>[*meta_cols, "&lt;year&gt;_&lt;season&gt;", ...]</code>.</li>
+</ul>
+<p><strong>Raises:</strong> <code>KeyError</code> (missing resolved <code>datetime_col</code> or <code>value_col</code>).</p>
+<h3 id="wristo_geodataframe"><code>wris.to_geodataframe</code><a class="headerlink" href="#wristo_geodataframe" title="Permanent link">&para;</a></h3>
+<p>Convert a <code>DataFrame</code> with latitude/longitude columns into a <code>geopandas.GeoDataFrame</code> of <code>Point</code> geometries.</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="n">wris</span><span class="o">.</span><span class="n">to_geodataframe</span><span class="p">(</span>
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>    <span class="n">df</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span>
+</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>    <span class="o">*</span><span class="p">,</span>
+</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a>    <span class="n">lat_col</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"latitude"</span><span class="p">,</span>
+</span><span id="__span-13-5"><a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a>    <span class="n">lon_col</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"longitude"</span><span class="p">,</span>
+</span><span id="__span-13-6"><a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a>    <span class="n">crs</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"EPSG:4326"</span><span class="p">,</span>
+</span><span id="__span-13-7"><a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a>    <span class="n">drop_missing</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+</span><span id="__span-13-8"><a id="__codelineno-13-8" name="__codelineno-13-8" href="#__codelineno-13-8"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">geopandas</span><span class="o">.</span><span class="n">GeoDataFrame</span>
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>df</code></td>
+<td><code>pd.DataFrame</code></td>
+<td><em>(required)</em></td>
+<td>Input table with coordinates.</td>
+</tr>
+<tr>
+<td><code>lat_col</code></td>
+<td><code>str</code></td>
+<td><code>"latitude"</code></td>
+<td>Latitude column name.</td>
+</tr>
+<tr>
+<td><code>lon_col</code></td>
+<td><code>str</code></td>
+<td><code>"longitude"</code></td>
+<td>Longitude column name.</td>
+</tr>
+<tr>
+<td><code>crs</code></td>
+<td><code>str</code></td>
+<td><code>"EPSG:4326"</code></td>
+<td>Coordinate reference system string.</td>
+</tr>
+<tr>
+<td><code>drop_missing</code></td>
+<td><code>bool</code></td>
+<td><code>False</code></td>
+<td>If <code>True</code>, drops rows with missing/invalid coordinates. If <code>False</code>, retains them with <code>None</code> geometry.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Returns:</strong> <code>geopandas.GeoDataFrame</code> with <code>Point(lon, lat)</code> geometries.</p>
+<p><strong>Raises:</strong> <code>ImportError</code> (if optional <code>geopandas</code> is not installed; install with <code>pip install "wrislib[geo]"</code>), <code>KeyError</code> (missing coordinate columns).</p>
+<h3 id="wrisexport"><code>wris.export</code><a class="headerlink" href="#wrisexport" title="Permanent link">&para;</a></h3>
+<p>Write any <code>DataFrame</code> or <code>GeoDataFrame</code> to CSV, Parquet, JSON, or RFC 7946 GeoJSON (pure Python — no <code>geopandas</code> required). Automatically preserves meaningful indices (<code>DatetimeIndex</code>, <code>MultiIndex</code>, or any named index) as regular columns so outputs from <code>wris.to_wide()</code> retain their timestamp index across all formats. When exporting a <code>geopandas.GeoDataFrame</code> to <code>"json"</code>, the shapely <code>geometry</code> column is dropped automatically so tabular attributes serialize cleanly; when exporting to <code>"geojson"</code>, shapely <code>geometry</code> columns are skipped in feature <code>properties</code> while <code>Point</code> coordinates are serialized from <code>lat_col</code> and <code>lon_col</code>.</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="n">wris</span><span class="o">.</span><span class="n">export</span><span class="p">(</span>
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>    <span class="n">df</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span>
+</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>    <span class="n">path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span><span class="p">,</span>
+</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a>    <span class="o">*</span><span class="p">,</span>
+</span><span id="__span-14-5"><a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a>    <span class="n">fmt</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-14-6"><a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a>    <span class="n">lat_col</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"latitude"</span><span class="p">,</span>
+</span><span id="__span-14-7"><a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a>    <span class="n">lon_col</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"longitude"</span><span class="p">,</span>
+</span><span id="__span-14-8"><a id="__codelineno-14-8" name="__codelineno-14-8" href="#__codelineno-14-8"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span>
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>df</code></td>
+<td><code>pd.DataFrame</code></td>
+<td><em>(required)</em></td>
+<td>Table or <code>GeoDataFrame</code> to export.</td>
+</tr>
+<tr>
+<td><code>path</code></td>
+<td><code>str &#124; Path</code></td>
+<td><em>(required)</em></td>
+<td>Destination file path (parent directories are created automatically).</td>
+</tr>
+<tr>
+<td><code>fmt</code></td>
+<td><code>str &#124; None</code></td>
+<td><code>None</code></td>
+<td>Format override: <code>"csv"</code>, <code>"parquet"</code>, <code>"json"</code>, or <code>"geojson"</code>. Inferred from file suffix when <code>None</code>.</td>
+</tr>
+<tr>
+<td><code>lat_col</code></td>
+<td><code>str</code></td>
+<td><code>"latitude"</code></td>
+<td>Latitude column used for <code>"geojson"</code> point geometry.</td>
+</tr>
+<tr>
+<td><code>lon_col</code></td>
+<td><code>str</code></td>
+<td><code>"longitude"</code></td>
+<td>Longitude column used for <code>"geojson"</code> point geometry.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Returns:</strong> <code>pathlib.Path</code> pointing to the written file.</p>
+<p><strong>Raises:</strong> <code>ValueError</code> (unsupported format, or missing <code>lat_col</code>/<code>lon_col</code> when exporting <code>"geojson"</code>).</p>
+<h2 id="configuration-and-cache">Configuration and Cache<a class="headerlink" href="#configuration-and-cache" title="Permanent link">&para;</a></h2>
+<h3 id="wrisconfigure"><code>wris.configure</code><a class="headerlink" href="#wrisconfigure" title="Permanent link">&para;</a></h3>
+<p>Update global runtime settings in-place and return the active <code>WrisConfig</code> dataclass. Unspecified parameters keep their current values.</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="n">wris</span><span class="o">.</span><span class="n">configure</span><span class="p">(</span>
+</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>    <span class="o">*</span><span class="p">,</span>
+</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a>    <span class="n">base_url</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="o">...</span><span class="p">,</span>
+</span><span id="__span-15-4"><a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a>    <span class="n">proxy</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="o">...</span><span class="p">,</span>
+</span><span id="__span-15-5"><a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a>    <span class="n">cache_dir</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="o">...</span><span class="p">,</span>
+</span><span id="__span-15-6"><a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a>    <span class="n">bulletin_url</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="o">...</span><span class="p">,</span>
+</span><span id="__span-15-7"><a id="__codelineno-15-7" name="__codelineno-15-7" href="#__codelineno-15-7"></a>    <span class="n">catalog_url</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="o">...</span><span class="p">,</span>
+</span><span id="__span-15-8"><a id="__codelineno-15-8" name="__codelineno-15-8" href="#__codelineno-15-8"></a>    <span class="n">timeout</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="o">...</span><span class="p">,</span>
+</span><span id="__span-15-9"><a id="__codelineno-15-9" name="__codelineno-15-9" href="#__codelineno-15-9"></a>    <span class="n">verify_ssl</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="o">...</span><span class="p">,</span>
+</span><span id="__span-15-10"><a id="__codelineno-15-10" name="__codelineno-15-10" href="#__codelineno-15-10"></a>    <span class="n">rate_limit</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="o">...</span><span class="p">,</span>
+</span><span id="__span-15-11"><a id="__codelineno-15-11" name="__codelineno-15-11" href="#__codelineno-15-11"></a>    <span class="n">max_retries</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="o">...</span><span class="p">,</span>
+</span><span id="__span-15-12"><a id="__codelineno-15-12" name="__codelineno-15-12" href="#__codelineno-15-12"></a>    <span class="n">page_size</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="o">...</span><span class="p">,</span>
+</span><span id="__span-15-13"><a id="__codelineno-15-13" name="__codelineno-15-13" href="#__codelineno-15-13"></a>    <span class="n">progress</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="o">...</span><span class="p">,</span>
+</span><span id="__span-15-14"><a id="__codelineno-15-14" name="__codelineno-15-14" href="#__codelineno-15-14"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">WrisConfig</span>
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Default</th>
+<th>Env Var</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>base_url</code></td>
+<td><code>"https://indiawris.gov.in"</code></td>
+<td>—</td>
+<td>India-WRIS API base URL.</td>
+</tr>
+<tr>
+<td><code>proxy</code></td>
+<td><code>None</code></td>
+<td><code>WRIS_PROXY</code></td>
+<td>HTTP/SOCKS proxy URL (e.g. <code>"socks5h://127.0.0.1:1080"</code>), applied to India-WRIS, CWC FFS, weekly bulletin, and station catalog requests.</td>
+</tr>
+<tr>
+<td><code>cache_dir</code></td>
+<td>OS cache dir</td>
+<td><code>WRIS_CACHE_DIR</code></td>
+<td>Root directory for local Parquet chunks, bulletins, and station catalog (see <a href="../../user-guide/caching-config/#local-cache">Local Cache</a>).</td>
+</tr>
+<tr>
+<td><code>bulletin_url</code></td>
+<td><code>None</code> <em>(uses unified <code>data-latest</code> release archive)</em></td>
+<td><code>WRIS_BULLETIN_URL</code></td>
+<td>Custom URL or local path for <code>cwc_weekly_bulletins.parquet</code>.</td>
+</tr>
+<tr>
+<td><code>catalog_url</code></td>
+<td><code>None</code> <em>(uses unified <code>data-latest</code> release archive)</em></td>
+<td><code>WRIS_CATALOG_URL</code></td>
+<td>Custom URL or local path for <code>station_catalog.parquet</code>.</td>
+</tr>
+<tr>
+<td><code>timeout</code></td>
+<td><code>30.0</code></td>
+<td>—</td>
+<td>HTTP request timeout in seconds (must be <code>&gt; 0</code>).</td>
+</tr>
+<tr>
+<td><code>verify_ssl</code></td>
+<td><code>False</code></td>
+<td>—</td>
+<td>TLS certificate verification flag (<code>False</code> by default due to upstream India-WRIS certificate chain issues).</td>
+</tr>
+<tr>
+<td><code>rate_limit</code></td>
+<td><code>2.5</code></td>
+<td>—</td>
+<td>Maximum HTTP requests per second (<code>&gt;= 0</code>; <code>0</code> disables throttling).</td>
+</tr>
+<tr>
+<td><code>max_retries</code></td>
+<td><code>3</code></td>
+<td>—</td>
+<td>Retry attempts on network/5xx errors (<code>&gt;= 0</code>).</td>
+</tr>
+<tr>
+<td><code>page_size</code></td>
+<td><code>50000</code></td>
+<td>—</td>
+<td>India-WRIS dataset pagination size (<code>&gt;= 1</code>), with automatic step-down fallback (<code>50000</code> → <code>10000</code> → <code>1000</code>) on upstream API errors.</td>
+</tr>
+<tr>
+<td><code>progress</code></td>
+<td><code>True</code></td>
+<td>—</td>
+<td>Display progress bars during multi-chunk fetches.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Precedence:</strong> Per-call keyword argument &gt; <code>wris.configure(...)</code> &gt; environment variable &gt; built-in default.</p>
+<p><strong>Raises:</strong> <code>ValueError</code> for invalid numeric bounds (<code>timeout &lt;= 0</code>, <code>rate_limit &lt; 0</code>, <code>max_retries &lt; 0</code>, <code>page_size &lt; 1</code>).</p>
+<h3 id="wrisget_config-and-wrisreset_config"><code>wris.get_config</code> and <code>wris.reset_config</code><a class="headerlink" href="#wrisget_config-and-wrisreset_config" title="Permanent link">&para;</a></h3>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="n">wris</span><span class="o">.</span><span class="n">get_config</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">WrisConfig</span>
+</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="n">wris</span><span class="o">.</span><span class="n">reset_config</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">WrisConfig</span>
+</span></code></pre></div>
+<ul>
+<li><code>get_config()</code> returns the current active <code>WrisConfig</code> instance.</li>
+<li><code>reset_config()</code> replaces the active configuration with a fresh <code>WrisConfig()</code> with default values and returns it.</li>
+</ul>
+<h3 id="wriscache"><code>wris.cache</code><a class="headerlink" href="#wriscache" title="Permanent link">&para;</a></h3>
+<p>Cache inspection and management helpers operating on the resolved cache directory.</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="n">wris</span><span class="o">.</span><span class="n">cache</span><span class="o">.</span><span class="n">info</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span>
+</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="n">wris</span><span class="o">.</span><span class="n">cache</span><span class="o">.</span><span class="n">clear</span><span class="p">(</span><span class="n">dataset</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span>
+</span><span id="__span-17-3"><a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span class="n">wris</span><span class="o">.</span><span class="n">cache</span><span class="o">.</span><span class="n">get_dir</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">Path</span>
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Parameters</th>
+<th>Returns</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>wris.cache.info()</code></td>
+<td>—</td>
+<td><code>dict[str, Any]</code></td>
+<td>Summary dictionary with keys <code>"cache_dir"</code> (<code>str</code>), <code>"file_count"</code> (<code>int</code>), <code>"total_bytes"</code> (<code>int</code>), and <code>"datasets"</code> (<code>list[str]</code>).</td>
+</tr>
+<tr>
+<td><code>wris.cache.clear(dataset=None)</code></td>
+<td><code>dataset: str &#124; None = None</code></td>
+<td><code>int</code></td>
+<td>Deletes cached Parquet files for all datasets (or a single dataset slug such as <code>"groundwater"</code>, <code>"reservoir"</code>, <code>"reservoir_operations"</code>), prunes empty directories, updates <code>manifest.json</code>, and returns the number of deleted files.</td>
+</tr>
+<tr>
+<td><code>wris.cache.get_dir()</code></td>
+<td>—</td>
+<td><code>Path</code></td>
+<td>Returns the active resolved cache directory path.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="clients-and-exceptions">Clients and Exceptions<a class="headerlink" href="#clients-and-exceptions" title="Permanent link">&para;</a></h2>
+<h3 id="wrisclient"><code>WrisClient</code><a class="headerlink" href="#wrisclient" title="Permanent link">&para;</a></h3>
+<p>Low-level rate-limited HTTP client for <code>indiawris.gov.in</code> with automatic retries (<code>1.5 s</code>, <code>4.0 s</code>, <code>10.0 s</code> backoff), geo-block detection, and WRIS JSON envelope unwrapping. Supports use as a context manager (<code>with wris.WrisClient() as client:</code>).</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="n">wris</span><span class="o">.</span><span class="n">WrisClient</span><span class="p">(</span>
+</span><span id="__span-18-2"><a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a>    <span class="n">config</span><span class="p">:</span> <span class="n">WrisConfig</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-18-3"><a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a>    <span class="n">proxy</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-18-4"><a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a>    <span class="n">session</span><span class="p">:</span> <span class="n">requests</span><span class="o">.</span><span class="n">Session</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-18-5"><a id="__codelineno-18-5" name="__codelineno-18-5" href="#__codelineno-18-5"></a>    <span class="n">sleep_fn</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[</span><span class="nb">float</span><span class="p">],</span> <span class="kc">None</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-18-6"><a id="__codelineno-18-6" name="__codelineno-18-6" href="#__codelineno-18-6"></a><span class="p">)</span>
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>post_raw_json</code></td>
+<td><code>post_raw_json(path, *, params=None, json_body=None, empty_on_500_markers=()) -&gt; Any</code><br>POST request returning parsed JSON (<code>list</code> or <code>dict</code>). Returns <code>[]</code> on HTTP 500 when the response body matches any marker in <code>empty_on_500_markers</code>.</td>
+</tr>
+<tr>
+<td><code>post_json</code></td>
+<td><code>post_json(path, *, params=None, json_body=None) -&gt; dict[str, Any]</code><br>POST request asserting a JSON object response.</td>
+</tr>
+<tr>
+<td><code>post_dataset</code></td>
+<td><code>post_dataset(path, params) -&gt; list[dict[str, Any]]</code><br>POST to a WRIS <code>/Dataset/...</code> endpoint and unwrap the <code>{"statusCode", "message", "data"}</code> envelope (treats WRIS HTTP 500 <code>"No data found"</code> responses as <code>[]</code>).</td>
+</tr>
+<tr>
+<td><code>post_master</code></td>
+<td><code>post_master(path, json_body) -&gt; list[dict[str, Any]]</code><br>POST JSON body to a WRIS master endpoint (e.g. <code>/masterAgency/...</code>, <code>/CommonDataSetMasterAPI/...</code>) and unwrap its envelope.</td>
+</tr>
+<tr>
+<td><code>close</code></td>
+<td><code>close() -&gt; None</code><br>Closes the underlying <code>requests.Session</code> if owned by the client.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="ffsclient"><code>FfsClient</code><a class="headerlink" href="#ffsclient" title="Permanent link">&para;</a></h3>
+<p>Low-level rate-limited HTTP client for CWC's Flood Forecast System (<code>ffs.india-water.gov.in</code>) with automatic retries, pagination, and geo-block detection. Supports use as a context manager (<code>with wris.FfsClient() as client:</code>).</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="n">wris</span><span class="o">.</span><span class="n">FfsClient</span><span class="p">(</span>
+</span><span id="__span-19-2"><a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a>    <span class="n">config</span><span class="p">:</span> <span class="n">WrisConfig</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-19-3"><a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a>    <span class="n">proxy</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-19-4"><a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a>    <span class="n">session</span><span class="p">:</span> <span class="n">requests</span><span class="o">.</span><span class="n">Session</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-19-5"><a id="__codelineno-19-5" name="__codelineno-19-5" href="#__codelineno-19-5"></a>    <span class="n">sleep_fn</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[</span><span class="nb">float</span><span class="p">],</span> <span class="kc">None</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-19-6"><a id="__codelineno-19-6" name="__codelineno-19-6" href="#__codelineno-19-6"></a>    <span class="n">base_url</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"https://ffs.india-water.gov.in"</span><span class="p">,</span>
+</span><span id="__span-19-7"><a id="__codelineno-19-7" name="__codelineno-19-7" href="#__codelineno-19-7"></a><span class="p">)</span>
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>get_raw_json</code></td>
+<td><code>get_raw_json(path, *, params=None) -&gt; Any</code><br>GET request returning parsed JSON with rate limiting and retry handling.</td>
+</tr>
+<tr>
+<td><code>fetch_station_entries</code></td>
+<td><code>fetch_station_entries(station_code_raw, start_dt, end_dt_exclusive, *, page_size=500) -&gt; list[dict[str, Any]]</code><br>Paginates <code>/iam/api/new-entry-data/specification/sorted-page/</code> for a single station (preserving verbatim <code>station_code_raw</code> whitespace) over <code>[start_dt, end_dt_exclusive)</code>.</td>
+</tr>
+<tr>
+<td><code>close</code></td>
+<td><code>close() -&gt; None</code><br>Closes the underlying <code>requests.Session</code> if owned by the client.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="exceptions">Exceptions<a class="headerlink" href="#exceptions" title="Permanent link">&para;</a></h3>
+<p>All <code>wrislib</code> exceptions inherit from <code>WrisError</code>:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>Exception
+</span><span id="__span-20-2"><a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a>└── WrisError
+</span><span id="__span-20-3"><a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a>    ├── GeoBlockError
+</span><span id="__span-20-4"><a id="__codelineno-20-4" name="__codelineno-20-4" href="#__codelineno-20-4"></a>    ├── ApiError
+</span><span id="__span-20-5"><a id="__codelineno-20-5" name="__codelineno-20-5" href="#__codelineno-20-5"></a>    ├── DataNotAvailableError
+</span><span id="__span-20-6"><a id="__codelineno-20-6" name="__codelineno-20-6" href="#__codelineno-20-6"></a>    └── LocationError              (also inherits from ValueError)
+</span><span id="__span-20-7"><a id="__codelineno-20-7" name="__codelineno-20-7" href="#__codelineno-20-7"></a>        ├── LocationNotFoundError
+</span><span id="__span-20-8"><a id="__codelineno-20-8" name="__codelineno-20-8" href="#__codelineno-20-8"></a>        └── AmbiguousLocationError
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Exception</th>
+<th>Attributes</th>
+<th>When Raised</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>WrisError</code></td>
+<td>—</td>
+<td>Base class for all <code>wrislib</code> exceptions.</td>
+</tr>
+<tr>
+<td><code>GeoBlockError</code></td>
+<td>—</td>
+<td>TCP connect timeout to <code>indiawris.gov.in</code> or <code>ffs.india-water.gov.in</code> with no proxy configured (upstream portals drop TCP packets from non-Indian IP addresses).</td>
+</tr>
+<tr>
+<td><code>ApiError</code></td>
+<td><code>status_code: int &#124; None</code>, <code>message: str</code></td>
+<td>Upstream HTTP 4xx/5xx error, malformed JSON payload, or exhausted network retries.</td>
+</tr>
+<tr>
+<td><code>DataNotAvailableError</code></td>
+<td>—</td>
+<td>Valid filters match zero monitoring sites or reservoirs (e.g. a valid state, district, basin, or spatial filter matching no groundwater catalog wells, CWC reservoirs, or FFS stations), or the requested range/scope has no available data (e.g. <code>offline=True</code> cache or catalog miss, CWC <code>freq="daily"</code> after <code>2025-07-11</code> or inside the <code>2024-05-27..2025-05-26</code> blackout, CWC dam without an FFS inflow station, bulletin or station catalog download failure, or <code>wris.locations(dataset)</code> for a registered dataset without bundled locations yet).</td>
+</tr>
+<tr>
+<td><code>LocationError</code></td>
+<td>—</td>
+<td>Base class for location resolution errors (subclasses both <code>WrisError</code> and <code>ValueError</code>).</td>
+</tr>
+<tr>
+<td><code>LocationNotFoundError</code></td>
+<td>—</td>
+<td>Unknown state, district, basin, sub-basin, river, reservoir name/ID, or FFS station code (error message includes close-match suggestions when available).</td>
+</tr>
+<tr>
+<td><code>AmbiguousLocationError</code></td>
+<td>—</td>
+<td>District, sub-basin, reservoir, or FFS station name matches multiple entities across states or basins; disambiguate with <code>state=...</code>, <code>basin=...</code>, <code>reservoir_id</code>, or <code>station_code</code>.</td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../" class="md-footer__link md-footer__link--prev" aria-label="Previous: Reference">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Reference
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../data-sources/" class="md-footer__link md-footer__link--next" aria-label="Next: Data Sources">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Data Sources
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["content.code.annotate","content.code.copy","content.tabs.link","navigation.footer","navigation.indexes","navigation.instant","navigation.instant.prefetch","navigation.path","navigation.sections","navigation.tabs","navigation.top","navigation.tracking","search.highlight","toc.follow"],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.6e080b7b.min.js"></script>
+      
+      
+    
+  </body>
+</html>
