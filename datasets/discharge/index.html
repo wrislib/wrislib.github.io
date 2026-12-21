@@ -1,0 +1,2588 @@
+
+
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="A library for exploring monitoring stations and downloading India&#x27;s hydrological and water-resources data.">
+      
+      
+      
+        <link rel="canonical" href="https://wrislib.github.io/datasets/discharge/">
+      
+      
+      
+      
+        <link rel="prev" href="../">
+      
+      
+        <link rel="next" href="../groundwater/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/logo.svg">
+      <meta name="generator" content="zensical-0.1.7">
+    
+    
+      
+        <title>River Discharge - wrislib</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.eb881c21.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/editorial.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce((e,t)=>(e<<5)-e+t.charCodeAt(0),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="wrislib" class="md-header__button md-logo" aria-label="wrislib" data-md-component="logo">
+      
+  <img src="../../assets/logo.svg" alt="wrislib">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            wrislib
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              River Discharge
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-sun-moon" viewBox="0 0 24 24"><path d="M12 2v2M14.837 16.385a6 6 0 1 1-7.223-7.222c.624-.147.97.66.715 1.248a4 4 0 0 0 5.26 5.259c.589-.255 1.396.09 1.248.715M16 12a4 4 0 0 0-4-4M19 5l-1.256 1.256M20 12h2"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to system preference"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Switch to system preference" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Search</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+        <a href="https://github.com/iamsaswata/wrislib" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    iamsaswata/wrislib
+  </div>
+</a>
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../getting-started/" class="md-tabs__link">
+        
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../user-guide/" class="md-tabs__link">
+          
+  
+  User Guide
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+      
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  Datasets
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../explorer/" class="md-tabs__link">
+        
+  
+  Explorer
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../reference/" class="md-tabs__link">
+          
+  
+  Reference
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="wrislib" class="md-nav__button md-logo" aria-label="wrislib" data-md-component="logo">
+      
+  <img src="../../assets/logo.svg" alt="wrislib">
+
+    </a>
+    wrislib
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/iamsaswata/wrislib" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    iamsaswata/wrislib
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Home
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Getting Started
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../user-guide/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  User Guide
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  User Guide
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-guide/discovery/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Finding Stations
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-guide/transforms-export/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Reshaping and Export
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-guide/caching-config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Caching and Settings
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Datasets
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Datasets
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  River Discharge
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  River Discharge
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#quickstart" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Quickstart
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#units-and-manual-vs-telemetric-gauges" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Units and Manual vs. Telemetric Gauges
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Units and Manual vs. Telemetric Gauges">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#public-network-coverage" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Public Network Coverage
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#finding-rivers-and-gauges" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Finding Rivers and Gauges
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#downloading-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Downloading Data
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Downloading Data">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#agencies-and-manual-vs-telemetric-gauges" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Agencies and Manual vs. Telemetric Gauges
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#working-with-results" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Working with Results
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Working with Results">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#seasonal-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Seasonal Summary
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#station-coverage" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Station Coverage
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#river-hydrograph" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        River Hydrograph
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#exporting-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Exporting Data
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#output-columns" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Output Columns
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#data-notes" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Data Notes
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#see-also" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        See Also
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../groundwater/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Groundwater
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../swq/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Surface Water Quality
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../gwq/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Groundwater Quality
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reservoir-storage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Reservoir Storage
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reservoir-operations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Reservoir Operations
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explorer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Explorer
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../reference/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Reference
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_6">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Reference
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  API Reference
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/data-sources/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Data Sources
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/changelog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Changelog
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#quickstart" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Quickstart
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#units-and-manual-vs-telemetric-gauges" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Units and Manual vs. Telemetric Gauges
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Units and Manual vs. Telemetric Gauges">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#public-network-coverage" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Public Network Coverage
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#finding-rivers-and-gauges" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Finding Rivers and Gauges
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#downloading-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Downloading Data
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Downloading Data">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#agencies-and-manual-vs-telemetric-gauges" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Agencies and Manual vs. Telemetric Gauges
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#working-with-results" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Working with Results
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Working with Results">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#seasonal-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Seasonal Summary
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#station-coverage" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Station Coverage
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#river-hydrograph" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        River Hydrograph
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#exporting-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Exporting Data
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#output-columns" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Output Columns
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#data-notes" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Data Notes
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#see-also" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        See Also
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigation" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../.." class="md-path__link">
+        
+  
+  <span class="md-ellipsis">
+    Home
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-path__item">
+        <a href="../" class="md-path__link">
+          
+  
+  <span class="md-ellipsis">
+    Datasets
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+  
+  
+
+
+<h1 id="river-discharge">River Discharge<a class="headerlink" href="#river-discharge" title="Permanent link">&para;</a></h1>
+<p class="page-lead">
+Daily and sub-hourly streamflow observations from river gauging stations across India via the National Water Data Portal (NWDP) and India-WRIS, combining Central Water Commission (CWC) and state water-resources networks.
+</p>
+
+<div class="glance-grid">
+  <div class="glance-card">
+    <span class="glance-label">Variables</span>
+    <span class="glance-value">Streamflow (Q)</span>
+    <span class="glance-sub">Cubic metres per second (m³/s)</span>
+  </div>
+  <div class="glance-card">
+    <span class="glance-label">Frequency</span>
+    <span class="glance-value">Daily and sub&#8209;hourly</span>
+    <span class="glance-sub">Manual gauges and automated telemetry</span>
+  </div>
+  <div class="glance-card">
+    <span class="glance-label">Coverage</span>
+    <span class="glance-value">Public river gauges</span>
+    <span class="glance-sub">Peninsular, coastal, and open state networks</span>
+  </div>
+  <div class="glance-card">
+    <span class="glance-label">Source</span>
+    <span class="glance-value">NWDP and India-WRIS</span>
+    <span class="glance-sub">CWC and state water-resources agencies</span>
+  </div>
+</div>
+
+<h2 id="quickstart">Quickstart<a class="headerlink" href="#quickstart" title="Permanent link">&para;</a></h2>
+<p>Download river discharge observations along a river with <code>wris.discharge()</code>. Results include all reporting agencies and both manual and telemetric gauges by default, sorted by station and timestamp:</p>
+<div class="io-pair">
+<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">wrislib</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">wris</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">brahmani</span> <span class="o">=</span> <span class="n">wris</span><span class="o">.</span><span class="n">discharge</span><span class="p">(</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="n">river</span><span class="o">=</span><span class="s2">"Brahmani"</span><span class="p">,</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="n">start</span><span class="o">=</span><span class="s2">"2023-07-01"</span><span class="p">,</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="n">end</span><span class="o">=</span><span class="s2">"2023-07-31"</span><span class="p">,</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="p">)</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="n">cols</span> <span class="o">=</span> <span class="p">[</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>    <span class="s2">"station_code"</span><span class="p">,</span> <span class="s2">"station_name"</span><span class="p">,</span> <span class="s2">"river"</span><span class="p">,</span>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>    <span class="s2">"datetime"</span><span class="p">,</span> <span class="s2">"discharge_cumecs"</span><span class="p">,</span> <span class="s2">"mode"</span><span class="p">,</span>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="p">]</span>
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="n">brahmani</span><span class="p">[</span><span class="n">cols</span><span class="p">]</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
+</span></code></pre></div>
+<div class="io-output">
+<div class="io-output-bar">
+    <span class="io-output-badge">DataFrame</span>
+    <span class="io-output-shape">155 rows × 12 columns · showing 5 × 6</span>
+  </div>
+<div class="df-wrap">
+    <table class="df-table">
+      <thead>
+        <tr>
+          <th></th>
+          <th>station_code</th>
+          <th>station_name</th>
+          <th>river</th>
+          <th>datetime</th>
+          <th class="num">discharge_cumecs</th>
+          <th>mode</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>0</td>
+          <td>018-ERDBWN</td>
+          <td>Altuma</td>
+          <td>Brahmani</td>
+          <td>2023-07-01 08:00:00</td>
+          <td class="num">7.00</td>
+          <td>Manual</td>
+        </tr>
+        <tr>
+          <td>1</td>
+          <td>018-ERDBWN</td>
+          <td>Altuma</td>
+          <td>Brahmani</td>
+          <td>2023-07-02 08:00:00</td>
+          <td class="num">5.05</td>
+          <td>Manual</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td>018-ERDBWN</td>
+          <td>Altuma</td>
+          <td>Brahmani</td>
+          <td>2023-07-03 08:00:00</td>
+          <td class="num">5.05</td>
+          <td>Manual</td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td>018-ERDBWN</td>
+          <td>Altuma</td>
+          <td>Brahmani</td>
+          <td>2023-07-04 08:00:00</td>
+          <td class="num">17.50</td>
+          <td>Manual</td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td>018-ERDBWN</td>
+          <td>Altuma</td>
+          <td>Brahmani</td>
+          <td>2023-07-05 08:00:00</td>
+          <td class="num">8.00</td>
+          <td>Manual</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+</div>
+<h2 id="units-and-manual-vs-telemetric-gauges">Units and Manual vs. Telemetric Gauges<a class="headerlink" href="#units-and-manual-vs-telemetric-gauges" title="Permanent link">&para;</a></h2>
+<p><code>discharge_cumecs</code> reports volumetric river flow in cubic metres per second (<span class="unit-pill">m³/s</span>). Most stations report directly in <code>m3/sec</code>; where a state or historical series reports in cubic feet per second (<code>cusec</code>), <code>wrislib</code> converts it to <code>m³/s</code> while keeping the original figure and unit label in <code>raw_value</code> and <code>raw_unit</code>.</p>
+<figure class="diagram-figure">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 300" role="img" aria-label="River gauging cross section, unit conversion from cusec to cubic metres per second, and manual versus telemetric gauges">
+  <defs>
+    <marker id="dis-arrow-right" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 Z" fill="var(--ed-muted, #64748b)"/>
+    </marker>
+    <marker id="dis-flow-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 Z" fill="var(--ed-water, #0284c7)"/>
+    </marker>
+  </defs>
+
+  <text x="24" y="34" font-family="Inter, sans-serif" font-size="10" font-weight="700" letter-spacing="0.08em" fill="var(--ed-muted, #64748b)">RIVER GAUGING CROSS SECTION</text>
+  <rect x="24" y="46" width="380" height="232" rx="8" fill="var(--ed-surface-alt, #f8fafc)" stroke="var(--ed-border, #e2e8f0)" stroke-width="1"/>
+
+  <path d="M 24 132 L 76 132 L 138 228 L 286 228 L 348 132 L 404 132 L 404 278 L 24 278 Z" fill="var(--ed-earth-bg, #f5f1ea)"/>
+  <path d="M 98 166 L 326 166 L 286 228 L 138 228 Z" fill="var(--ed-water-soft, #e0f2fe)"/>
+  <path d="M 24 132 L 76 132 L 138 228 L 286 228 L 348 132 L 404 132" fill="none" stroke="var(--ed-text-strong, #0f172a)" stroke-width="2"/>
+  <line x1="98" y1="166" x2="326" y2="166" stroke="var(--ed-water, #0284c7)" stroke-width="2"/>
+
+  <line x1="154" y1="190" x2="212" y2="190" stroke="var(--ed-water, #0284c7)" stroke-width="1.6" marker-end="url(#dis-flow-arrow)"/>
+  <line x1="176" y1="208" x2="236" y2="208" stroke="var(--ed-water, #0284c7)" stroke-width="1.6" marker-end="url(#dis-flow-arrow)"/>
+
+  <text x="214" y="154" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600" fill="var(--ed-water, #0284c7)">Q = A × v (m³/s)</text>
+  <text x="214" y="252" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" fill="var(--ed-muted, #64748b)">River bed and wetted cross-section area (A)</text>
+
+  <rect x="64" y="96" width="8" height="70" rx="1" fill="var(--ed-surface, #ffffff)" stroke="var(--ed-accent, #0f4c81)" stroke-width="1.4"/>
+  <line x1="64" y1="112" x2="72" y2="112" stroke="var(--ed-accent, #0f4c81)" stroke-width="1.1"/>
+  <line x1="64" y1="126" x2="72" y2="126" stroke="var(--ed-accent, #0f4c81)" stroke-width="1.1"/>
+  <line x1="64" y1="140" x2="72" y2="140" stroke="var(--ed-accent, #0f4c81)" stroke-width="1.1"/>
+  <line x1="64" y1="154" x2="72" y2="154" stroke="var(--ed-accent, #0f4c81)" stroke-width="1.1"/>
+  <text x="38" y="88" font-family="Inter, sans-serif" font-size="10.5" font-weight="600" fill="var(--ed-accent, #0f4c81)">Staff gauge</text>
+
+  <line x1="354" y1="90" x2="354" y2="132" stroke="var(--ed-dam-stroke, #64748b)" stroke-width="2"/>
+  <rect x="342" y="80" width="24" height="14" rx="3" fill="var(--ed-dam-fill, #e2e8f0)" stroke="var(--ed-dam-stroke, #64748b)" stroke-width="1.2"/>
+  <line x1="342" y1="87" x2="314" y2="87" stroke="var(--ed-dam-stroke, #64748b)" stroke-width="1.6"/>
+  <line x1="314" y1="91" x2="314" y2="162" stroke="var(--ed-water, #0284c7)" stroke-width="1.2" stroke-dasharray="3 3"/>
+  <text x="292" y="76" font-family="Inter, sans-serif" font-size="10.5" font-weight="600" fill="var(--ed-water, #0284c7)">Telemetric sensor</text>
+
+  <text x="428" y="34" font-family="Inter, sans-serif" font-size="10" font-weight="700" letter-spacing="0.08em" fill="var(--ed-muted, #64748b)">UNIT CONVERSION (discharge_cumecs)</text>
+
+  <rect x="428" y="46" width="328" height="94" rx="8" fill="var(--ed-surface-alt, #f8fafc)" stroke="var(--ed-border, #e2e8f0)" stroke-width="1"/>
+  <rect x="442" y="58" width="96" height="20" rx="10" fill="var(--ed-accent-soft, #eef5fb)"/>
+  <text x="490" y="72" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="var(--ed-accent, #0f4c81)">Unit Conversion</text>
+  <text x="548" y="72" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--ed-muted, #64748b)">× 0.028317</text>
+
+  <rect x="442" y="86" width="114" height="28" rx="5" fill="var(--ed-surface, #ffffff)" stroke="var(--ed-border, #e2e8f0)" stroke-width="1"/>
+  <text x="499" y="104" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.8" fill="var(--ed-text, #1e293b)">1,000 cusec</text>
+  <line x1="564" y1="100" x2="588" y2="100" stroke="var(--ed-muted, #64748b)" stroke-width="1.5" marker-end="url(#dis-arrow-right)"/>
+  <rect x="596" y="86" width="146" height="28" rx="5" fill="var(--ed-accent-soft, #eef5fb)" stroke="var(--ed-accent-mid, #1d6fa5)" stroke-width="1"/>
+  <text x="669" y="104" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.8" font-weight="600" fill="var(--ed-accent, #0f4c81)">28.32 m³/s</text>
+  <text x="444" y="130" font-family="JetBrains Mono, monospace" font-size="9.6" fill="var(--ed-muted, #64748b)">raw_value and raw_unit preserved alongside</text>
+
+  <rect x="428" y="150" width="328" height="90" rx="8" fill="var(--ed-surface-alt, #f8fafc)" stroke="var(--ed-border, #e2e8f0)" stroke-width="1"/>
+  <rect x="442" y="162" width="58" height="20" rx="10" fill="var(--ed-accent-soft, #eef5fb)"/>
+  <text x="471" y="176" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="var(--ed-accent, #0f4c81)">Manual</text>
+  <text x="510" y="176" font-family="Inter, sans-serif" font-size="10.5" fill="var(--ed-text, #1e293b)">Daily gauge readings (typically 08:00 IST)</text>
+
+  <rect x="442" y="194" width="74" height="20" rx="10" fill="var(--ed-water-soft, #e0f2fe)"/>
+  <text x="479" y="208" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="var(--ed-water, #0284c7)">Telemetric</text>
+  <text x="526" y="208" font-family="Inter, sans-serif" font-size="10.5" fill="var(--ed-text, #1e293b)">15-min to hourly automated sensors</text>
+  <text x="444" y="230" font-family="JetBrains Mono, monospace" font-size="9.6" fill="var(--ed-muted, #64748b)">Exact IST timestamps kept for both modes</text>
+
+  <rect x="428" y="250" width="328" height="28" rx="6" fill="var(--ed-surface-alt, #f8fafc)" stroke="var(--ed-border, #e2e8f0)" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="592" y="268" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="var(--ed-muted, #64748b)">Missing-value codes (-999, -9999, etc.) become NaN</text>
+</svg>
+<figcaption><code>wris.discharge()</code> converts streamflow to cubic metres per second in <code>discharge_cumecs</code> (converting <code>cusec</code> readings while keeping <code>raw_value</code> and <code>raw_unit</code>) and preserves exact India Standard Time (IST) timestamps across both daily manual gauges and sub-hourly telemetric sensors.</figcaption>
+</figure>
+
+<h3 id="public-network-coverage">Public Network Coverage<a class="headerlink" href="#public-network-coverage" title="Permanent link">&para;</a></h3>
+<p><code>wris.discharge()</code> retrieves openly published natural-river gauging data from the National Water Data Portal (NWDP) and India-WRIS.</p>
+<p>Peninsular and coastal river basins have full public CWC coverage. In Himalayan and transboundary basins (Ganga, Brahmaputra, Indus, and Barak), <code>wris.discharge()</code> includes openly published state-agency and telemetric gauges; classified CWC manual stations in those basins are not publicly distributed.</p>
+<h2 id="finding-rivers-and-gauges">Finding Rivers and Gauges<a class="headerlink" href="#finding-rivers-and-gauges" title="Permanent link">&para;</a></h2>
+<p>Browse monitored rivers, states, districts, basins, reporting agencies, and gauging stations before downloading time series.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:4"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><input id="__tabbed_1_4" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Rivers</label><label for="__tabbed_1_2">States and Basins</label><label for="__tabbed_1_3">Stations</label><label for="__tabbed_1_4">Agencies</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">wrislib</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">wris</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="n">all_rivers</span> <span class="o">=</span> <span class="n">wris</span><span class="o">.</span><span class="n">locations</span><span class="p">(</span><span class="s2">"discharge"</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="s2">"river"</span><span class="p">)</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="n">mahanadi_rivers</span> <span class="o">=</span> <span class="n">wris</span><span class="o">.</span><span class="n">locations</span><span class="p">(</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>    <span class="s2">"discharge"</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="s2">"river"</span><span class="p">,</span> <span class="n">basin</span><span class="o">=</span><span class="s2">"Mahanadi"</span><span class="p">,</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="p">)</span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="n">brahmani_matches</span> <span class="o">=</span> <span class="n">wris</span><span class="o">.</span><span class="n">locations</span><span class="p">(</span>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>    <span class="s2">"discharge"</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="s2">"river"</span><span class="p">,</span> <span class="n">search</span><span class="o">=</span><span class="s2">"brahmani"</span><span class="p">,</span>
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="p">)</span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">wrislib</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">wris</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="n">all_states</span> <span class="o">=</span> <span class="n">wris</span><span class="o">.</span><span class="n">locations</span><span class="p">(</span><span class="s2">"discharge"</span><span class="p">)</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="n">od_districts</span> <span class="o">=</span> <span class="n">wris</span><span class="o">.</span><span class="n">locations</span><span class="p">(</span><span class="s2">"discharge"</span><span class="p">,</span> <span class="n">state</span><span class="o">=</span><span class="s2">"Odisha"</span><span class="p">)</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="n">all_basins</span> <span class="o">=</span> <span class="n">wris</span><span class="o">.</span><span class="n">locations</span><span class="p">(</span><span class="s2">"discharge"</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="s2">"basin"</span><span class="p">)</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="n">god_subs</span> <span class="o">=</span> <span class="n">wris</span><span class="o">.</span><span class="n">locations</span><span class="p">(</span>
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>    <span class="s2">"discharge"</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="s2">"sub_basin"</span><span class="p">,</span> <span class="n">basin</span><span class="o">=</span><span class="s2">"Godavari"</span><span class="p">,</span>
+</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="p">)</span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-python highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">wrislib</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">wris</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="n">brahmani_gauges</span> <span class="o">=</span> <span class="n">wris</span><span class="o">.</span><span class="n">stations</span><span class="p">(</span><span class="s2">"discharge"</span><span class="p">,</span> <span class="n">river</span><span class="o">=</span><span class="s2">"Brahmani"</span><span class="p">)</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="n">godavari_gauges</span> <span class="o">=</span> <span class="n">wris</span><span class="o">.</span><span class="n">stations</span><span class="p">(</span><span class="s2">"discharge"</span><span class="p">,</span> <span class="n">basin</span><span class="o">=</span><span class="s2">"Godavari"</span><span class="p">)</span>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="n">nearby_gauges</span> <span class="o">=</span> <span class="n">wris</span><span class="o">.</span><span class="n">stations</span><span class="p">(</span>
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>    <span class="s2">"discharge"</span><span class="p">,</span> <span class="n">near</span><span class="o">=</span><span class="p">(</span><span class="mf">20.88</span><span class="p">,</span> <span class="mf">86.01</span><span class="p">,</span> <span class="mf">100.0</span><span class="p">),</span>
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="p">)</span>
+</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="n">tele_gauges</span> <span class="o">=</span> <span class="n">wris</span><span class="o">.</span><span class="n">stations</span><span class="p">(</span><span class="s2">"discharge"</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s2">"telemetric"</span><span class="p">)</span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-python highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">wrislib</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">wris</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="n">all_agencies</span> <span class="o">=</span> <span class="n">wris</span><span class="o">.</span><span class="n">agencies</span><span class="p">(</span><span class="s2">"discharge"</span><span class="p">)</span>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="n">mh_agencies</span> <span class="o">=</span> <span class="n">wris</span><span class="o">.</span><span class="n">agencies</span><span class="p">(</span><span class="s2">"discharge"</span><span class="p">,</span> <span class="n">state</span><span class="o">=</span><span class="s2">"Maharashtra"</span><span class="p">)</span>
+</span></code></pre></div>
+</div>
+</div>
+</div>
+<p>Preview of <code>wris.locations("discharge", level="river").sort_values("station_count", ascending=False).head(5)</code>:</p>
+<div class="io-output">
+  <div class="io-output-bar">
+    <span class="io-output-badge">DataFrame</span>
+    <span class="io-output-shape">191 rows × 3 columns · showing 5 × 3</span>
+  </div>
+  <div class="df-wrap">
+    <table class="df-table">
+      <thead>
+        <tr>
+          <th></th>
+          <th>river</th>
+          <th>basin</th>
+          <th class="num">station_count</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>89</td>
+          <td>Godavari</td>
+          <td>Godavari</td>
+          <td class="num">153</td>
+        </tr>
+        <tr>
+          <td>98</td>
+          <td>Krishna</td>
+          <td>Krishna</td>
+          <td class="num">89</td>
+        </tr>
+        <tr>
+          <td>111</td>
+          <td>Narmada</td>
+          <td>Narmada</td>
+          <td class="num">67</td>
+        </tr>
+        <tr>
+          <td>8</td>
+          <td>Cauvery</td>
+          <td>Cauvery</td>
+          <td class="num">62</td>
+        </tr>
+        <tr>
+          <td>106</td>
+          <td>Mahanadi</td>
+          <td>Mahanadi</td>
+          <td class="num">56</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<p>River names come from portal station metadata and are blank on some telemetric gauges; filter by <code>basin=</code> or <code>sub_basin=</code> when you need complete spatial coverage. Browse all gauges visually in the <a href="../../explorer/">Explorer</a>, or see <a href="../../user-guide/discovery/">Finding Stations</a> for full lookup options.</p>
+<h2 id="downloading-data">Downloading Data<a class="headerlink" href="#downloading-data" title="Permanent link">&para;</a></h2>
+<p><code>wris.discharge()</code> accepts river names, basins, administrative boundaries, geographic coordinates, custom polygons, or station codes. Omit <code>end=</code> to fetch up to today (see <a href="../../user-guide/#date-inputs">Date Inputs</a>).</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="2:6"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><input id="__tabbed_2_3" name="__tabbed_2" type="radio" /><input id="__tabbed_2_4" name="__tabbed_2" type="radio" /><input id="__tabbed_2_5" name="__tabbed_2" type="radio" /><input id="__tabbed_2_6" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">River</label><label for="__tabbed_2_2">Basin</label><label for="__tabbed_2_3">State and District</label><label for="__tabbed_2_4">Radius and Box</label><label for="__tabbed_2_5">Custom Polygon</label><label for="__tabbed_2_6">Station Code</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="language-python highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">wrislib</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">wris</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="n">brahmani</span> <span class="o">=</span> <span class="n">wris</span><span class="o">.</span><span class="n">discharge</span><span class="p">(</span>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>    <span class="n">river</span><span class="o">=</span><span class="s2">"Brahmani"</span><span class="p">,</span>
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>    <span class="n">start</span><span class="o">=</span><span class="s2">"2023-07-01"</span><span class="p">,</span>
+</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>    <span class="n">end</span><span class="o">=</span><span class="s2">"2023-07-15"</span><span class="p">,</span>
+</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="p">)</span>
+</span><span id="__span-5-8"><a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="n">two_rivers</span> <span class="o">=</span> <span class="n">wris</span><span class="o">.</span><span class="n">discharge</span><span class="p">(</span>
+</span><span id="__span-5-9"><a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a>    <span class="n">river</span><span class="o">=</span><span class="p">[</span><span class="s2">"Brahmani"</span><span class="p">,</span> <span class="s2">"Baitarani"</span><span class="p">],</span>
+</span><span id="__span-5-10"><a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a>    <span class="n">start</span><span class="o">=</span><span class="s2">"2023-07-01"</span><span class="p">,</span>
+</span><span id="__span-5-11"><a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a>    <span class="n">end</span><span class="o">=</span><span class="s2">"2023-07-15"</span><span class="p">,</span>
+</span><span id="__span-5-12"><a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a><span class="p">)</span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-python highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">wrislib</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">wris</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="n">brahmani_sub</span> <span class="o">=</span> <span class="n">wris</span><span class="o">.</span><span class="n">discharge</span><span class="p">(</span>
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>    <span class="n">sub_basin</span><span class="o">=</span><span class="s2">"Brahmani"</span><span class="p">,</span>
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>    <span class="n">start</span><span class="o">=</span><span class="s2">"2023-07-01"</span><span class="p">,</span>
+</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>    <span class="n">end</span><span class="o">=</span><span class="s2">"2023-07-15"</span><span class="p">,</span>
+</span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="p">)</span>
+</span><span id="__span-6-8"><a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="n">jharkhand_part</span> <span class="o">=</span> <span class="n">wris</span><span class="o">.</span><span class="n">discharge</span><span class="p">(</span>
+</span><span id="__span-6-9"><a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a>    <span class="n">basin</span><span class="o">=</span><span class="s2">"Brahmani and Baitarni"</span><span class="p">,</span>
+</span><span id="__span-6-10"><a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a>    <span class="n">state</span><span class="o">=</span><span class="s2">"Jharkhand"</span><span class="p">,</span>
+</span><span id="__span-6-11"><a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a>    <span class="n">start</span><span class="o">=</span><span class="s2">"2023-07-01"</span><span class="p">,</span>
+</span><span id="__span-6-12"><a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a>    <span class="n">end</span><span class="o">=</span><span class="s2">"2023-07-15"</span><span class="p">,</span>
+</span><span id="__span-6-13"><a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a><span class="p">)</span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-python highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">wrislib</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">wris</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="n">jajpur</span> <span class="o">=</span> <span class="n">wris</span><span class="o">.</span><span class="n">discharge</span><span class="p">(</span>
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>    <span class="n">district</span><span class="o">=</span><span class="s2">"Jajpur"</span><span class="p">,</span>
+</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>    <span class="n">start</span><span class="o">=</span><span class="s2">"2023-07-01"</span><span class="p">,</span>
+</span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>    <span class="n">end</span><span class="o">=</span><span class="s2">"2023-07-15"</span><span class="p">,</span>
+</span><span id="__span-7-7"><a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="p">)</span>
+</span><span id="__span-7-8"><a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a><span class="n">multi_district</span> <span class="o">=</span> <span class="n">wris</span><span class="o">.</span><span class="n">discharge</span><span class="p">(</span>
+</span><span id="__span-7-9"><a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a>    <span class="n">state</span><span class="o">=</span><span class="s2">"Odisha"</span><span class="p">,</span>
+</span><span id="__span-7-10"><a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a>    <span class="n">district</span><span class="o">=</span><span class="p">[</span><span class="s2">"Jajpur"</span><span class="p">,</span> <span class="s2">"Dhenkanal"</span><span class="p">],</span>
+</span><span id="__span-7-11"><a id="__codelineno-7-11" name="__codelineno-7-11" href="#__codelineno-7-11"></a>    <span class="n">start</span><span class="o">=</span><span class="s2">"2023-07-01"</span><span class="p">,</span>
+</span><span id="__span-7-12"><a id="__codelineno-7-12" name="__codelineno-7-12" href="#__codelineno-7-12"></a>    <span class="n">end</span><span class="o">=</span><span class="s2">"2023-07-15"</span><span class="p">,</span>
+</span><span id="__span-7-13"><a id="__codelineno-7-13" name="__codelineno-7-13" href="#__codelineno-7-13"></a><span class="p">)</span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-python highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">wrislib</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">wris</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="n">within_100km</span> <span class="o">=</span> <span class="n">wris</span><span class="o">.</span><span class="n">discharge</span><span class="p">(</span>
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>    <span class="n">near</span><span class="o">=</span><span class="p">(</span><span class="mf">20.88</span><span class="p">,</span> <span class="mf">86.01</span><span class="p">,</span> <span class="mf">100.0</span><span class="p">),</span>
+</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>    <span class="n">start</span><span class="o">=</span><span class="s2">"2023-07-01"</span><span class="p">,</span>
+</span><span id="__span-8-6"><a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>    <span class="n">end</span><span class="o">=</span><span class="s2">"2023-07-15"</span><span class="p">,</span>
+</span><span id="__span-8-7"><a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a><span class="p">)</span>
+</span><span id="__span-8-8"><a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a><span class="n">within_box</span> <span class="o">=</span> <span class="n">wris</span><span class="o">.</span><span class="n">discharge</span><span class="p">(</span>
+</span><span id="__span-8-9"><a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a>    <span class="n">bbox</span><span class="o">=</span><span class="p">(</span><span class="mf">84.5</span><span class="p">,</span> <span class="mf">20.5</span><span class="p">,</span> <span class="mf">86.2</span><span class="p">,</span> <span class="mf">22.4</span><span class="p">),</span>
+</span><span id="__span-8-10"><a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a>    <span class="n">start</span><span class="o">=</span><span class="s2">"2023-07-01"</span><span class="p">,</span>
+</span><span id="__span-8-11"><a id="__codelineno-8-11" name="__codelineno-8-11" href="#__codelineno-8-11"></a>    <span class="n">end</span><span class="o">=</span><span class="s2">"2023-07-15"</span><span class="p">,</span>
+</span><span id="__span-8-12"><a id="__codelineno-8-12" name="__codelineno-8-12" href="#__codelineno-8-12"></a><span class="p">)</span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-python highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">wrislib</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">wris</span>
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="n">catchment_gauges</span> <span class="o">=</span> <span class="n">wris</span><span class="o">.</span><span class="n">stations</span><span class="p">(</span>
+</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>    <span class="s2">"discharge"</span><span class="p">,</span>
+</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>    <span class="n">geometry</span><span class="o">=</span><span class="s2">"watershed.geojson"</span><span class="p">,</span>
+</span><span id="__span-9-6"><a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a><span class="p">)</span>
+</span><span id="__span-9-7"><a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a><span class="n">catchment_flow</span> <span class="o">=</span> <span class="n">wris</span><span class="o">.</span><span class="n">discharge</span><span class="p">(</span>
+</span><span id="__span-9-8"><a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a>    <span class="n">geometry</span><span class="o">=</span><span class="s2">"watershed.geojson"</span><span class="p">,</span>
+</span><span id="__span-9-9"><a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a>    <span class="n">start</span><span class="o">=</span><span class="s2">"2023-07-01"</span><span class="p">,</span>
+</span><span id="__span-9-10"><a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a>    <span class="n">end</span><span class="o">=</span><span class="s2">"2023-07-15"</span><span class="p">,</span>
+</span><span id="__span-9-11"><a id="__codelineno-9-11" name="__codelineno-9-11" href="#__codelineno-9-11"></a><span class="p">)</span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-python highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">wrislib</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">wris</span>
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="n">jenapur</span> <span class="o">=</span> <span class="n">wris</span><span class="o">.</span><span class="n">discharge</span><span class="p">(</span>
+</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>    <span class="n">station</span><span class="o">=</span><span class="s2">"023-ERDBWN"</span><span class="p">,</span>
+</span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>    <span class="n">start</span><span class="o">=</span><span class="s2">"2023-07-01"</span><span class="p">,</span>
+</span><span id="__span-10-6"><a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a>    <span class="n">end</span><span class="o">=</span><span class="s2">"2023-07-15"</span><span class="p">,</span>
+</span><span id="__span-10-7"><a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a><span class="p">)</span>
+</span><span id="__span-10-8"><a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a><span class="n">gauges</span> <span class="o">=</span> <span class="n">wris</span><span class="o">.</span><span class="n">stations</span><span class="p">(</span><span class="s2">"discharge"</span><span class="p">,</span> <span class="n">river</span><span class="o">=</span><span class="s2">"Brahmani"</span><span class="p">)</span>
+</span><span id="__span-10-9"><a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a><span class="n">from_table</span> <span class="o">=</span> <span class="n">wris</span><span class="o">.</span><span class="n">discharge</span><span class="p">(</span>
+</span><span id="__span-10-10"><a id="__codelineno-10-10" name="__codelineno-10-10" href="#__codelineno-10-10"></a>    <span class="n">station</span><span class="o">=</span><span class="n">gauges</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">3</span><span class="p">),</span>
+</span><span id="__span-10-11"><a id="__codelineno-10-11" name="__codelineno-10-11" href="#__codelineno-10-11"></a>    <span class="n">start</span><span class="o">=</span><span class="s2">"2023-07-01"</span><span class="p">,</span>
+</span><span id="__span-10-12"><a id="__codelineno-10-12" name="__codelineno-10-12" href="#__codelineno-10-12"></a>    <span class="n">end</span><span class="o">=</span><span class="s2">"2023-07-15"</span><span class="p">,</span>
+</span><span id="__span-10-13"><a id="__codelineno-10-13" name="__codelineno-10-13" href="#__codelineno-10-13"></a><span class="p">)</span>
+</span></code></pre></div>
+</div>
+</div>
+</div>
+<p>Each name or code filter (<code>river=</code>, <code>state=</code>, <code>district=</code>, <code>basin=</code>, <code>sub_basin=</code>, <code>station=</code>) takes a single value, a list, or a pandas <code>Series</code>; <code>station=</code> also takes a table returned by <code>wris.stations("discharge", ...)</code>. Pass <code>near=(lat, lon, radius_km)</code> for a search radius in kilometres, <code>bbox=(min_lon, min_lat, max_lon, max_lat)</code> for a latitude/longitude box, or <code>geometry=</code> with a <code>.geojson</code>, <code>.shp</code>, or <code>.gpkg</code> file, a <code>GeoDataFrame</code>, or a Shapely polygon.</p>
+<p>Common alternate spellings such as <code>"Orissa"</code> and <code>"Kaveri"</code> resolve to their current names. Ambiguous or split names such as <code>"Aurangabad"</code> or <code>"Bilaspur"</code> raise <code>AmbiguousLocationError</code>, requiring <code>state=</code>. Unknown river, state, district, or basin names raise <code>LocationNotFoundError</code>, and requests with no matching stations or observations raise <code>DataNotAvailableError</code>.</p>
+<h3 id="agencies-and-manual-vs-telemetric-gauges">Agencies and Manual vs. Telemetric Gauges<a class="headerlink" href="#agencies-and-manual-vs-telemetric-gauges" title="Permanent link">&para;</a></h3>
+<p>Public discharge records come from two gauge types across CWC and state water-resources agencies: daily manual gauges (<code>mode="manual"</code>) and automated sub-hourly telemetric sensors (<code>mode="telemetric"</code>).</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Default</th>
+<th>Accepted Values</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>agency</code></td>
+<td><code>None</code></td>
+<td><code>None</code>, agency name, or list of names</td>
+<td>Default returns all reporting agencies; pass <code>"CWC"</code> or a state agency name to filter (list names with <code>wris.agencies("discharge")</code>)</td>
+</tr>
+<tr>
+<td><code>mode</code></td>
+<td><code>"all"</code></td>
+<td><code>"all"</code>, <code>"manual"</code>, <code>"telemetric"</code></td>
+<td>Filters daily manual observations, sub-hourly telemetric observations, or both</td>
+</tr>
+</tbody>
+</table>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">wrislib</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">wris</span>
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="n">cwc_only</span> <span class="o">=</span> <span class="n">wris</span><span class="o">.</span><span class="n">discharge</span><span class="p">(</span>
+</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>    <span class="n">river</span><span class="o">=</span><span class="s2">"Brahmani"</span><span class="p">,</span>
+</span><span id="__span-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a>    <span class="n">start</span><span class="o">=</span><span class="s2">"2023-07-01"</span><span class="p">,</span>
+</span><span id="__span-11-6"><a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a>    <span class="n">end</span><span class="o">=</span><span class="s2">"2023-07-15"</span><span class="p">,</span>
+</span><span id="__span-11-7"><a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a>    <span class="n">agency</span><span class="o">=</span><span class="s2">"CWC"</span><span class="p">,</span>
+</span><span id="__span-11-8"><a id="__codelineno-11-8" name="__codelineno-11-8" href="#__codelineno-11-8"></a><span class="p">)</span>
+</span><span id="__span-11-9"><a id="__codelineno-11-9" name="__codelineno-11-9" href="#__codelineno-11-9"></a><span class="n">manual_only</span> <span class="o">=</span> <span class="n">wris</span><span class="o">.</span><span class="n">discharge</span><span class="p">(</span>
+</span><span id="__span-11-10"><a id="__codelineno-11-10" name="__codelineno-11-10" href="#__codelineno-11-10"></a>    <span class="n">river</span><span class="o">=</span><span class="s2">"Brahmani"</span><span class="p">,</span>
+</span><span id="__span-11-11"><a id="__codelineno-11-11" name="__codelineno-11-11" href="#__codelineno-11-11"></a>    <span class="n">start</span><span class="o">=</span><span class="s2">"2023-07-01"</span><span class="p">,</span>
+</span><span id="__span-11-12"><a id="__codelineno-11-12" name="__codelineno-11-12" href="#__codelineno-11-12"></a>    <span class="n">end</span><span class="o">=</span><span class="s2">"2023-07-15"</span><span class="p">,</span>
+</span><span id="__span-11-13"><a id="__codelineno-11-13" name="__codelineno-11-13" href="#__codelineno-11-13"></a>    <span class="n">mode</span><span class="o">=</span><span class="s2">"manual"</span><span class="p">,</span>
+</span><span id="__span-11-14"><a id="__codelineno-11-14" name="__codelineno-11-14" href="#__codelineno-11-14"></a><span class="p">)</span>
+</span><span id="__span-11-15"><a id="__codelineno-11-15" name="__codelineno-11-15" href="#__codelineno-11-15"></a><span class="n">tele_only</span> <span class="o">=</span> <span class="n">wris</span><span class="o">.</span><span class="n">discharge</span><span class="p">(</span>
+</span><span id="__span-11-16"><a id="__codelineno-11-16" name="__codelineno-11-16" href="#__codelineno-11-16"></a>    <span class="n">station</span><span class="o">=</span><span class="s2">"017-HGDDDN"</span><span class="p">,</span>
+</span><span id="__span-11-17"><a id="__codelineno-11-17" name="__codelineno-11-17" href="#__codelineno-11-17"></a>    <span class="n">start</span><span class="o">=</span><span class="s2">"2023-09-05"</span><span class="p">,</span>
+</span><span id="__span-11-18"><a id="__codelineno-11-18" name="__codelineno-11-18" href="#__codelineno-11-18"></a>    <span class="n">end</span><span class="o">=</span><span class="s2">"2023-09-15"</span><span class="p">,</span>
+</span><span id="__span-11-19"><a id="__codelineno-11-19" name="__codelineno-11-19" href="#__codelineno-11-19"></a>    <span class="n">mode</span><span class="o">=</span><span class="s2">"telemetric"</span><span class="p">,</span>
+</span><span id="__span-11-20"><a id="__codelineno-11-20" name="__codelineno-11-20" href="#__codelineno-11-20"></a><span class="p">)</span>
+</span></code></pre></div>
+<p>Because <code>mode="all"</code> mixes daily manual and sub-hourly telemetric gauges, filter to one <code>mode=</code> or resample with <code>wris.to_wide(df, freq="D")</code> before averaging across stations.</p>
+<h2 id="working-with-results">Working with Results<a class="headerlink" href="#working-with-results" title="Permanent link">&para;</a></h2>
+<p>Summarize streamflow by season, check station continuity, plot hydrographs, or export gauge tables and files.</p>
+<h3 id="seasonal-summary">Seasonal Summary<a class="headerlink" href="#seasonal-summary" title="Permanent link">&para;</a></h3>
+<p><code>wris.seasonal_summary()</code> defaults to <code>discharge_cumecs</code> and computes seasonal mean discharge (<span class="unit-pill">m³/s</span>) per gauge across the four India Meteorological Department (IMD) seasons: <code>winter</code> (Jan-Feb), <code>pre_monsoon</code> (Mar-May), <code>monsoon</code> (Jun-Sep), and <code>post_monsoon</code> (Oct-Dec). With <code>pivot=True</code>, each <code>&lt;year&gt;_&lt;season&gt;</code> mean becomes a chronological column:</p>
+<div class="io-pair">
+<div class="language-python highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">wrislib</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">wris</span>
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="n">brahmani_2023</span> <span class="o">=</span> <span class="n">wris</span><span class="o">.</span><span class="n">discharge</span><span class="p">(</span>
+</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>    <span class="n">river</span><span class="o">=</span><span class="s2">"Brahmani"</span><span class="p">,</span>
+</span><span id="__span-12-5"><a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a>    <span class="n">start</span><span class="o">=</span><span class="mi">2023</span><span class="p">,</span>
+</span><span id="__span-12-6"><a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a>    <span class="n">end</span><span class="o">=</span><span class="mi">2023</span><span class="p">,</span>
+</span><span id="__span-12-7"><a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a><span class="p">)</span>
+</span><span id="__span-12-8"><a id="__codelineno-12-8" name="__codelineno-12-8" href="#__codelineno-12-8"></a><span class="n">seasonal</span> <span class="o">=</span> <span class="n">wris</span><span class="o">.</span><span class="n">seasonal_summary</span><span class="p">(</span><span class="n">brahmani_2023</span><span class="p">,</span> <span class="n">pivot</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</span><span id="__span-12-9"><a id="__codelineno-12-9" name="__codelineno-12-9" href="#__codelineno-12-9"></a><span class="n">cols</span> <span class="o">=</span> <span class="p">[</span>
+</span><span id="__span-12-10"><a id="__codelineno-12-10" name="__codelineno-12-10" href="#__codelineno-12-10"></a>    <span class="s2">"station_name"</span><span class="p">,</span>
+</span><span id="__span-12-11"><a id="__codelineno-12-11" name="__codelineno-12-11" href="#__codelineno-12-11"></a>    <span class="s2">"2023_winter"</span><span class="p">,</span> <span class="s2">"2023_pre_monsoon"</span><span class="p">,</span>
+</span><span id="__span-12-12"><a id="__codelineno-12-12" name="__codelineno-12-12" href="#__codelineno-12-12"></a>    <span class="s2">"2023_monsoon"</span><span class="p">,</span> <span class="s2">"2023_post_monsoon"</span><span class="p">,</span>
+</span><span id="__span-12-13"><a id="__codelineno-12-13" name="__codelineno-12-13" href="#__codelineno-12-13"></a><span class="p">]</span>
+</span><span id="__span-12-14"><a id="__codelineno-12-14" name="__codelineno-12-14" href="#__codelineno-12-14"></a><span class="n">seasonal</span><span class="p">[</span><span class="n">cols</span><span class="p">]</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
+</span></code></pre></div>
+<div class="io-output">
+<div class="io-output-bar">
+    <span class="io-output-badge">DataFrame</span>
+    <span class="io-output-shape">8 rows × 11 columns · showing 5 × 5</span>
+  </div>
+<div class="df-wrap">
+    <table class="df-table">
+      <thead>
+        <tr>
+          <th></th>
+          <th>station_name</th>
+          <th class="num">2023_winter</th>
+          <th class="num">2023_pre_monsoon</th>
+          <th class="num">2023_monsoon</th>
+          <th class="num">2023_post_monsoon</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>0</td>
+          <td>Altuma</td>
+          <td class="num">1.4</td>
+          <td class="num">2.4</td>
+          <td class="num">28.2</td>
+          <td class="num">16.5</td>
+        </tr>
+        <tr>
+          <td>1</td>
+          <td>Panposh</td>
+          <td class="num">63.9</td>
+          <td class="num">45.6</td>
+          <td class="num">490.9</td>
+          <td class="num">314.2</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td>Gomlai</td>
+          <td class="num">26.0</td>
+          <td class="num">15.9</td>
+          <td class="num">709.3</td>
+          <td class="num">381.4</td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td>Jenapur</td>
+          <td class="num">124.8</td>
+          <td class="num">138.8</td>
+          <td class="num">783.3</td>
+          <td class="num">482.2</td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td>Tilga</td>
+          <td class="num">5.7</td>
+          <td class="num">3.3</td>
+          <td class="num">83.1</td>
+          <td class="num">41.0</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+</div>
+<h3 id="station-coverage">Station Coverage<a class="headerlink" href="#station-coverage" title="Permanent link">&para;</a></h3>
+<p>Gauging stations can have seasonal gaps or partial reporting years, so check per-station completeness before multi-year comparisons. Use <code>wris.to_wide(..., freq="YS", agg="count")</code> on a single mode to count valid readings per station and year:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">wrislib</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">wris</span>
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>
+</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="n">brahmani</span> <span class="o">=</span> <span class="n">wris</span><span class="o">.</span><span class="n">discharge</span><span class="p">(</span>
+</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a>    <span class="n">river</span><span class="o">=</span><span class="s2">"Brahmani"</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="mi">2022</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="mi">2023</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s2">"manual"</span><span class="p">,</span>
+</span><span id="__span-13-5"><a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a><span class="p">)</span>
+</span><span id="__span-13-6"><a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a><span class="n">annual_counts</span> <span class="o">=</span> <span class="n">wris</span><span class="o">.</span><span class="n">to_wide</span><span class="p">(</span><span class="n">brahmani</span><span class="p">,</span> <span class="n">freq</span><span class="o">=</span><span class="s2">"YS"</span><span class="p">,</span> <span class="n">agg</span><span class="o">=</span><span class="s2">"count"</span><span class="p">)</span>
+</span><span id="__span-13-7"><a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a><span class="n">annual_counts</span>
+</span></code></pre></div>
+<h3 id="river-hydrograph">River Hydrograph<a class="headerlink" href="#river-hydrograph" title="Permanent link">&para;</a></h3>
+<p>Plot daily manual hydrographs directly from <code>wris.discharge()</code>, or resample sub-hourly telemetric series to daily means with <code>wris.to_wide(..., freq="D")</code> (which defaults to <code>discharge_cumecs</code> and <code>agg="mean"</code>).</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="3:2"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio" /><input id="__tabbed_3_2" name="__tabbed_3" type="radio" /><div class="tabbed-labels"><label for="__tabbed_3_1">Manual Daily</label><label for="__tabbed_3_2">Telemetric Sub-Hourly</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="io-pair">
+<div class="language-python highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">wrislib</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">wris</span>
+</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>
+</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a><span class="n">jenapur</span> <span class="o">=</span> <span class="n">wris</span><span class="o">.</span><span class="n">discharge</span><span class="p">(</span>
+</span><span id="__span-14-5"><a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a>    <span class="n">station</span><span class="o">=</span><span class="s2">"023-ERDBWN"</span><span class="p">,</span>
+</span><span id="__span-14-6"><a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a>    <span class="n">start</span><span class="o">=</span><span class="s2">"2023-06-01"</span><span class="p">,</span>
+</span><span id="__span-14-7"><a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a>    <span class="n">end</span><span class="o">=</span><span class="s2">"2023-11-30"</span><span class="p">,</span>
+</span><span id="__span-14-8"><a id="__codelineno-14-8" name="__codelineno-14-8" href="#__codelineno-14-8"></a><span class="p">)</span>
+</span><span id="__span-14-9"><a id="__codelineno-14-9" name="__codelineno-14-9" href="#__codelineno-14-9"></a>
+</span><span id="__span-14-10"><a id="__codelineno-14-10" name="__codelineno-14-10" href="#__codelineno-14-10"></a><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mf">6.4</span><span class="p">,</span> <span class="mf">3.85</span><span class="p">))</span>
+</span><span id="__span-14-11"><a id="__codelineno-14-11" name="__codelineno-14-11" href="#__codelineno-14-11"></a><span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span>
+</span><span id="__span-14-12"><a id="__codelineno-14-12" name="__codelineno-14-12" href="#__codelineno-14-12"></a>    <span class="n">jenapur</span><span class="p">[</span><span class="s2">"datetime"</span><span class="p">],</span>
+</span><span id="__span-14-13"><a id="__codelineno-14-13" name="__codelineno-14-13" href="#__codelineno-14-13"></a>    <span class="n">jenapur</span><span class="p">[</span><span class="s2">"discharge_cumecs"</span><span class="p">],</span>
+</span><span id="__span-14-14"><a id="__codelineno-14-14" name="__codelineno-14-14" href="#__codelineno-14-14"></a>    <span class="n">lw</span><span class="o">=</span><span class="mf">2.0</span><span class="p">,</span>
+</span><span id="__span-14-15"><a id="__codelineno-14-15" name="__codelineno-14-15" href="#__codelineno-14-15"></a>    <span class="n">label</span><span class="o">=</span><span class="s2">"Daily discharge"</span><span class="p">,</span>
+</span><span id="__span-14-16"><a id="__codelineno-14-16" name="__codelineno-14-16" href="#__codelineno-14-16"></a><span class="p">)</span>
+</span><span id="__span-14-17"><a id="__codelineno-14-17" name="__codelineno-14-17" href="#__codelineno-14-17"></a><span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"Discharge (m³/s)"</span><span class="p">)</span>
+</span><span id="__span-14-18"><a id="__codelineno-14-18" name="__codelineno-14-18" href="#__codelineno-14-18"></a><span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">frameon</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+</span></code></pre></div>
+<div class="io-output">
+<div class="io-plot">
+<p><img src="../../assets/plots/dis-manual-light.png#only-light" alt="Monsoon daily discharge hydrograph at Jenapur (023-ERDBWN) on the Brahmani River, June to November 2023">
+<img src="../../assets/plots/dis-manual-dark.png#only-dark" alt="Monsoon daily discharge hydrograph at Jenapur (023-ERDBWN) on the Brahmani River, June to November 2023"></p>
+</div>
+</div>
+</div>
+</div>
+<div class="tabbed-block">
+<div class="io-pair">
+<div class="language-python highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">wrislib</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">wris</span>
+</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a>
+</span><span id="__span-15-4"><a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a><span class="n">karna</span> <span class="o">=</span> <span class="n">wris</span><span class="o">.</span><span class="n">discharge</span><span class="p">(</span>
+</span><span id="__span-15-5"><a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a>    <span class="n">station</span><span class="o">=</span><span class="s2">"017-HGDDDN"</span><span class="p">,</span>
+</span><span id="__span-15-6"><a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a>    <span class="n">start</span><span class="o">=</span><span class="s2">"2023-09-05"</span><span class="p">,</span>
+</span><span id="__span-15-7"><a id="__codelineno-15-7" name="__codelineno-15-7" href="#__codelineno-15-7"></a>    <span class="n">end</span><span class="o">=</span><span class="s2">"2023-09-30"</span><span class="p">,</span>
+</span><span id="__span-15-8"><a id="__codelineno-15-8" name="__codelineno-15-8" href="#__codelineno-15-8"></a><span class="p">)</span>
+</span><span id="__span-15-9"><a id="__codelineno-15-9" name="__codelineno-15-9" href="#__codelineno-15-9"></a><span class="n">daily</span> <span class="o">=</span> <span class="n">wris</span><span class="o">.</span><span class="n">to_wide</span><span class="p">(</span><span class="n">karna</span><span class="p">,</span> <span class="n">freq</span><span class="o">=</span><span class="s2">"D"</span><span class="p">)</span>
+</span><span id="__span-15-10"><a id="__codelineno-15-10" name="__codelineno-15-10" href="#__codelineno-15-10"></a>
+</span><span id="__span-15-11"><a id="__codelineno-15-11" name="__codelineno-15-11" href="#__codelineno-15-11"></a><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mf">6.4</span><span class="p">,</span> <span class="mf">3.85</span><span class="p">))</span>
+</span><span id="__span-15-12"><a id="__codelineno-15-12" name="__codelineno-15-12" href="#__codelineno-15-12"></a><span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span>
+</span><span id="__span-15-13"><a id="__codelineno-15-13" name="__codelineno-15-13" href="#__codelineno-15-13"></a>    <span class="n">karna</span><span class="p">[</span><span class="s2">"datetime"</span><span class="p">],</span>
+</span><span id="__span-15-14"><a id="__codelineno-15-14" name="__codelineno-15-14" href="#__codelineno-15-14"></a>    <span class="n">karna</span><span class="p">[</span><span class="s2">"discharge_cumecs"</span><span class="p">],</span>
+</span><span id="__span-15-15"><a id="__codelineno-15-15" name="__codelineno-15-15" href="#__codelineno-15-15"></a>    <span class="n">alpha</span><span class="o">=</span><span class="mf">0.45</span><span class="p">,</span>
+</span><span id="__span-15-16"><a id="__codelineno-15-16" name="__codelineno-15-16" href="#__codelineno-15-16"></a>    <span class="n">lw</span><span class="o">=</span><span class="mf">0.9</span><span class="p">,</span>
+</span><span id="__span-15-17"><a id="__codelineno-15-17" name="__codelineno-15-17" href="#__codelineno-15-17"></a>    <span class="n">label</span><span class="o">=</span><span class="s2">"15-minute"</span><span class="p">,</span>
+</span><span id="__span-15-18"><a id="__codelineno-15-18" name="__codelineno-15-18" href="#__codelineno-15-18"></a><span class="p">)</span>
+</span><span id="__span-15-19"><a id="__codelineno-15-19" name="__codelineno-15-19" href="#__codelineno-15-19"></a><span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span>
+</span><span id="__span-15-20"><a id="__codelineno-15-20" name="__codelineno-15-20" href="#__codelineno-15-20"></a>    <span class="n">daily</span><span class="o">.</span><span class="n">index</span><span class="p">,</span>
+</span><span id="__span-15-21"><a id="__codelineno-15-21" name="__codelineno-15-21" href="#__codelineno-15-21"></a>    <span class="n">daily</span><span class="p">[</span><span class="s2">"017-HGDDDN"</span><span class="p">],</span>
+</span><span id="__span-15-22"><a id="__codelineno-15-22" name="__codelineno-15-22" href="#__codelineno-15-22"></a>    <span class="n">lw</span><span class="o">=</span><span class="mf">2.1</span><span class="p">,</span>
+</span><span id="__span-15-23"><a id="__codelineno-15-23" name="__codelineno-15-23" href="#__codelineno-15-23"></a>    <span class="n">label</span><span class="o">=</span><span class="s2">"Daily mean"</span><span class="p">,</span>
+</span><span id="__span-15-24"><a id="__codelineno-15-24" name="__codelineno-15-24" href="#__codelineno-15-24"></a><span class="p">)</span>
+</span><span id="__span-15-25"><a id="__codelineno-15-25" name="__codelineno-15-25" href="#__codelineno-15-25"></a><span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"Discharge (m³/s)"</span><span class="p">)</span>
+</span><span id="__span-15-26"><a id="__codelineno-15-26" name="__codelineno-15-26" href="#__codelineno-15-26"></a><span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">frameon</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+</span></code></pre></div>
+<div class="io-output">
+<div class="io-plot">
+<p><img src="../../assets/plots/dis-telemetric-light.png#only-light" alt="Sub-hourly and daily mean telemetric discharge hydrograph at Karnaprayag (017-HGDDDN) on the Alaknanda River, September 2023">
+<img src="../../assets/plots/dis-telemetric-dark.png#only-dark" alt="Sub-hourly and daily mean telemetric discharge hydrograph at Karnaprayag (017-HGDDDN) on the Alaknanda River, September 2023"></p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<h3 id="exporting-data">Exporting Data<a class="headerlink" href="#exporting-data" title="Permanent link">&para;</a></h3>
+<p>Summarize downloaded observations to one row per reporting gauge with <code>wris.stations.from_dataframe()</code> (keeping station metadata plus <code>n_obs</code>, <code>first_date</code>, and <code>last_date</code>), and convert to a <code>GeoDataFrame</code> for mapping with <code>wris.to_geodataframe()</code>:</p>
+<div class="io-pair">
+<div class="language-python highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">wrislib</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">wris</span>
+</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>
+</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="n">brahmani_2023</span> <span class="o">=</span> <span class="n">wris</span><span class="o">.</span><span class="n">discharge</span><span class="p">(</span>
+</span><span id="__span-16-4"><a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a>    <span class="n">river</span><span class="o">=</span><span class="s2">"Brahmani"</span><span class="p">,</span>
+</span><span id="__span-16-5"><a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a>    <span class="n">start</span><span class="o">=</span><span class="mi">2023</span><span class="p">,</span>
+</span><span id="__span-16-6"><a id="__codelineno-16-6" name="__codelineno-16-6" href="#__codelineno-16-6"></a>    <span class="n">end</span><span class="o">=</span><span class="mi">2023</span><span class="p">,</span>
+</span><span id="__span-16-7"><a id="__codelineno-16-7" name="__codelineno-16-7" href="#__codelineno-16-7"></a><span class="p">)</span>
+</span><span id="__span-16-8"><a id="__codelineno-16-8" name="__codelineno-16-8" href="#__codelineno-16-8"></a><span class="n">gauges</span> <span class="o">=</span> <span class="n">wris</span><span class="o">.</span><span class="n">stations</span><span class="o">.</span><span class="n">from_dataframe</span><span class="p">(</span><span class="n">brahmani_2023</span><span class="p">)</span>
+</span><span id="__span-16-9"><a id="__codelineno-16-9" name="__codelineno-16-9" href="#__codelineno-16-9"></a><span class="n">gdf</span> <span class="o">=</span> <span class="n">wris</span><span class="o">.</span><span class="n">to_geodataframe</span><span class="p">(</span><span class="n">gauges</span><span class="p">)</span>
+</span><span id="__span-16-10"><a id="__codelineno-16-10" name="__codelineno-16-10" href="#__codelineno-16-10"></a><span class="n">cols</span> <span class="o">=</span> <span class="p">[</span>
+</span><span id="__span-16-11"><a id="__codelineno-16-11" name="__codelineno-16-11" href="#__codelineno-16-11"></a>    <span class="s2">"station_code"</span><span class="p">,</span> <span class="s2">"station_name"</span><span class="p">,</span> <span class="s2">"river"</span><span class="p">,</span>
+</span><span id="__span-16-12"><a id="__codelineno-16-12" name="__codelineno-16-12" href="#__codelineno-16-12"></a>    <span class="s2">"n_obs"</span><span class="p">,</span> <span class="s2">"geometry"</span><span class="p">,</span>
+</span><span id="__span-16-13"><a id="__codelineno-16-13" name="__codelineno-16-13" href="#__codelineno-16-13"></a><span class="p">]</span>
+</span><span id="__span-16-14"><a id="__codelineno-16-14" name="__codelineno-16-14" href="#__codelineno-16-14"></a><span class="n">gdf</span><span class="p">[</span><span class="n">cols</span><span class="p">]</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
+</span></code></pre></div>
+<div class="io-output">
+<div class="io-output-bar">
+    <span class="io-output-badge">GeoDataFrame</span>
+    <span class="io-output-shape">8 rows × 11 columns · showing 4 × 5 · EPSG:4326</span>
+  </div>
+<div class="df-wrap">
+    <table class="df-table">
+      <thead>
+        <tr>
+          <th></th>
+          <th>station_code</th>
+          <th>station_name</th>
+          <th>river</th>
+          <th class="num">n_obs</th>
+          <th>geometry</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>0</td>
+          <td>018-ERDBWN</td>
+          <td>Altuma</td>
+          <td>Brahmani</td>
+          <td class="num">365</td>
+          <td>POINT (85.5192 20.9308)</td>
+        </tr>
+        <tr>
+          <td>1</td>
+          <td>019-ERDBWN</td>
+          <td>Panposh</td>
+          <td>Brahmani</td>
+          <td class="num">365</td>
+          <td>POINT (84.8022 22.2269)</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td>020-ERDBWN</td>
+          <td>Gomlai</td>
+          <td>Brahmani</td>
+          <td class="num">365</td>
+          <td>POINT (84.9128 21.8344)</td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td>023-ERDBWN</td>
+          <td>Jenapur</td>
+          <td>Brahmani</td>
+          <td class="num">365</td>
+          <td>POINT (86.0108 20.8797)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+</div>
+<p>Pass <code>out=</code> directly to <code>wris.discharge()</code> to save directly to a file (<code>.parquet</code>, <code>.csv</code>, <code>.json</code>, or <code>.geojson</code>), or use <code>wris.export()</code> to write additional formats afterward:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">wrislib</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">wris</span>
+</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>
+</span><span id="__span-17-3"><a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span class="n">brahmani</span> <span class="o">=</span> <span class="n">wris</span><span class="o">.</span><span class="n">discharge</span><span class="p">(</span>
+</span><span id="__span-17-4"><a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a>    <span class="n">river</span><span class="o">=</span><span class="s2">"Brahmani"</span><span class="p">,</span>
+</span><span id="__span-17-5"><a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a>    <span class="n">start</span><span class="o">=</span><span class="mi">2023</span><span class="p">,</span>
+</span><span id="__span-17-6"><a id="__codelineno-17-6" name="__codelineno-17-6" href="#__codelineno-17-6"></a>    <span class="n">end</span><span class="o">=</span><span class="mi">2023</span><span class="p">,</span>
+</span><span id="__span-17-7"><a id="__codelineno-17-7" name="__codelineno-17-7" href="#__codelineno-17-7"></a>    <span class="n">out</span><span class="o">=</span><span class="s2">"outputs/brahmani_discharge.parquet"</span><span class="p">,</span>
+</span><span id="__span-17-8"><a id="__codelineno-17-8" name="__codelineno-17-8" href="#__codelineno-17-8"></a><span class="p">)</span>
+</span><span id="__span-17-9"><a id="__codelineno-17-9" name="__codelineno-17-9" href="#__codelineno-17-9"></a><span class="n">wris</span><span class="o">.</span><span class="n">export</span><span class="p">(</span><span class="n">brahmani</span><span class="p">,</span> <span class="s2">"outputs/brahmani_discharge.geojson"</span><span class="p">)</span>
+</span></code></pre></div>
+<h2 id="output-columns">Output Columns<a class="headerlink" href="#output-columns" title="Permanent link">&para;</a></h2>
+<p><code>wris.discharge()</code> returns a <code>pandas.DataFrame</code> with 12 core columns. Filtering by <code>state=</code> or <code>district=</code> adds <code>state</code> and <code>district</code>; filtering by <code>basin=</code> or <code>sub_basin=</code> adds <code>basin</code> and <code>sub_basin</code>. Most workflows use these columns:</p>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Type</th>
+<th>Unit</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>station_code</code></td>
+<td><code>str</code></td>
+<td>—</td>
+<td>Unique river gauging station identifier</td>
+</tr>
+<tr>
+<td><code>station_name</code></td>
+<td><code>str &#124; None</code></td>
+<td>—</td>
+<td>Gauging station name</td>
+</tr>
+<tr>
+<td><code>agency</code></td>
+<td><code>str &#124; None</code></td>
+<td>—</td>
+<td>Reporting agency (e.g., <code>CWC</code>, <code>Maharashtra SW</code>)</td>
+</tr>
+<tr>
+<td><code>river</code></td>
+<td><code>str &#124; None</code></td>
+<td>—</td>
+<td>River name</td>
+</tr>
+<tr>
+<td><code>datetime</code></td>
+<td><code>datetime64[ns]</code></td>
+<td><span class="unit-pill">IST</span></td>
+<td>Observation timestamp (India Standard Time)</td>
+</tr>
+<tr>
+<td><code>discharge_cumecs</code></td>
+<td><code>float64</code></td>
+<td><span class="unit-pill">m³/s</span></td>
+<td>River discharge in cubic metres per second</td>
+</tr>
+<tr>
+<td><code>mode</code></td>
+<td><code>str &#124; None</code></td>
+<td>—</td>
+<td><code>"Manual"</code> (daily) or <code>"Telemetric"</code> (sub-hourly)</td>
+</tr>
+<tr>
+<td><code>source</code></td>
+<td><code>str &#124; None</code></td>
+<td>—</td>
+<td>Data portal (<code>"nwdp"</code> or <code>"wris"</code>)</td>
+</tr>
+</tbody>
+</table>
+<details class="info">
+<summary>All Output Columns (12 base columns + location columns)</summary>
+<p><p class="schema-group-title">Identifiers and River</p></p>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>station_code</code></td>
+<td><code>str</code></td>
+<td>Unique river gauging station identifier</td>
+</tr>
+<tr>
+<td><code>station_name</code></td>
+<td><code>str &#124; None</code></td>
+<td>Gauging station name</td>
+</tr>
+<tr>
+<td><code>agency</code></td>
+<td><code>str &#124; None</code></td>
+<td>Reporting agency (e.g., <code>CWC</code>, <code>Maharashtra SW</code>)</td>
+</tr>
+<tr>
+<td><code>river</code></td>
+<td><code>str &#124; None</code></td>
+<td>River name</td>
+</tr>
+</tbody>
+</table>
+<p><p class="schema-group-title">Coordinates</p></p>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>latitude</code></td>
+<td><code>float64</code></td>
+<td>Latitude in decimal degrees (<span class="unit-pill">WGS84</span>)</td>
+</tr>
+<tr>
+<td><code>longitude</code></td>
+<td><code>float64</code></td>
+<td>Longitude in decimal degrees (<span class="unit-pill">WGS84</span>)</td>
+</tr>
+</tbody>
+</table>
+<p><p class="schema-group-title">Measurements and Source</p></p>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>datetime</code></td>
+<td><code>datetime64[ns]</code></td>
+<td>Observation timestamp (India Standard Time)</td>
+</tr>
+<tr>
+<td><code>discharge_cumecs</code></td>
+<td><code>float64</code></td>
+<td>Streamflow in <span class="unit-pill">m³/s</span> (<code>NaN</code> for portal missing-value codes)</td>
+</tr>
+<tr>
+<td><code>raw_value</code></td>
+<td><code>float64</code></td>
+<td>Original numeric value returned by the portal</td>
+</tr>
+<tr>
+<td><code>raw_unit</code></td>
+<td><code>str &#124; None</code></td>
+<td>Unit reported by the portal (e.g., <code>m3/sec</code>, <code>cusec</code>)</td>
+</tr>
+<tr>
+<td><code>mode</code></td>
+<td><code>str &#124; None</code></td>
+<td>Measurement type: <code>"Manual"</code> or <code>"Telemetric"</code></td>
+</tr>
+<tr>
+<td><code>source</code></td>
+<td><code>str &#124; None</code></td>
+<td>Portal source (<code>"nwdp"</code> or <code>"wris"</code>)</td>
+</tr>
+</tbody>
+</table>
+<p><p class="schema-group-title">Added Location Columns (when filtering by state, district, or basin)</p></p>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>state</code></td>
+<td><code>str &#124; None</code></td>
+<td>Added when filtering by <code>state=</code> or <code>district=</code></td>
+</tr>
+<tr>
+<td><code>district</code></td>
+<td><code>str &#124; None</code></td>
+<td>Added when filtering by <code>state=</code> or <code>district=</code></td>
+</tr>
+<tr>
+<td><code>basin</code></td>
+<td><code>str &#124; None</code></td>
+<td>Added when filtering by <code>basin=</code> or <code>sub_basin=</code></td>
+</tr>
+<tr>
+<td><code>sub_basin</code></td>
+<td><code>str &#124; None</code></td>
+<td>Added when filtering by <code>basin=</code> or <code>sub_basin=</code></td>
+</tr>
+</tbody>
+</table>
+</details>
+<p>Download details (date range, sources, and station counts) are stored in <code>df.attrs</code>.</p>
+<h2 id="data-notes">Data Notes<a class="headerlink" href="#data-notes" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Unit conversion:</strong> Readings reported in cubic feet per second (<code>cusec</code>, <code>cfs</code>, <code>ft3/s</code>) are converted to cubic metres per second in <code>discharge_cumecs</code> (<code>1 cusec = 0.028316846592 m³/s</code>), while <code>raw_value</code> and <code>raw_unit</code> preserve the original figure and unit.</li>
+<li><strong>Missing values:</strong> Portal missing-value codes (<code>-99.9</code>, <code>-99.99</code>, <code>-999</code>, <code>-999.99</code>, <code>-999.999</code>, <code>-9999</code>, <code>-99999.99</code>, <code>-100000000</code>) are converted to <code>NaN</code> in <code>discharge_cumecs</code>, with the original number kept in <code>raw_value</code>.</li>
+<li><strong>Duplicate timestamps:</strong> Identical repeat rows are removed. When a portal reports two different values for the same station and timestamp, both rows are kept rather than guessing which is right; pass the table to <code>wris.to_wide(df, freq="D", agg=...)</code> (mean by default) to collapse to a single value per day.</li>
+</ul>
+<h2 id="see-also">See Also<a class="headerlink" href="#see-also" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../../explorer/">Explorer</a>: browse river gauging stations on a map and copy ready-to-run <code>wris.discharge()</code> code.</li>
+<li><a href="../../user-guide/discovery/">Finding Stations</a>: browse rivers, states, districts, basins, and gauging stations, or search by area.</li>
+<li><a href="../../user-guide/transforms-export/">Reshaping and Export</a>: pivot tables with dates as rows and stations as columns, compute IMD seasonal summaries, convert to GeoDataFrames, and export files.</li>
+<li><a href="../../user-guide/caching-config/">Caching and Settings</a>: manage local caching, offline mode, proxy settings, and reusable sessions.</li>
+<li><a href="../../reference/api/#wrisdischarge">API Reference</a>: all arguments, returned columns, and error types for <code>wris.discharge()</code>.</li>
+<li><a href="../../reference/data-sources/">Data Sources</a>: NWDP and India-WRIS portal coverage and known data notes.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../" class="md-footer__link md-footer__link--prev" aria-label="Previous: Datasets">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Datasets
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../groundwater/" class="md-footer__link md-footer__link--next" aria-label="Next: Groundwater">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Groundwater
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["content.code.annotate","content.code.copy","content.tabs.link","navigation.footer","navigation.indexes","navigation.instant","navigation.instant.prefetch","navigation.path","navigation.sections","navigation.tabs","navigation.top","navigation.tracking","search.highlight","toc.follow"],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.40ef154a.min.js"></script>
+      
+      
+    
+  </body>
+</html>
